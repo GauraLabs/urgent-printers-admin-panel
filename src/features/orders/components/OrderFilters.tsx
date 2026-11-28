@@ -29,6 +29,8 @@ interface OrderFiltersProps {
   onStatus: (v: OrderStatus | undefined) => void;
   onTurnaround: (v: string | undefined) => void;
   onDateRange: (from?: string, to?: string) => void;
+  needsManualUpdate: boolean;
+  onNeedsManualUpdate: (v: boolean) => void;
   onClear: () => void;
   hasActiveFilters: boolean;
 }
@@ -41,6 +43,8 @@ export function OrderFilters({
   onStatus,
   onTurnaround,
   onDateRange,
+  needsManualUpdate,
+  onNeedsManualUpdate,
   onClear,
   hasActiveFilters,
 }: OrderFiltersProps) {
@@ -96,6 +100,16 @@ export function OrderFilters({
         placeholder="Date range"
         className="h-7 text-xs"
       />
+
+      <label className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 text-xs text-[var(--text-secondary)]">
+        <input
+          type="checkbox"
+          checked={needsManualUpdate}
+          onChange={(e) => onNeedsManualUpdate(e.target.checked)}
+          className="h-3.5 w-3.5 cursor-pointer accent-[var(--primary)]"
+        />
+        Needs manual update
+      </label>
 
       {hasActiveFilters && (
         <Button variant="ghost" size="sm" onClick={onClear} className="h-7 gap-1 text-[var(--text-muted)]">

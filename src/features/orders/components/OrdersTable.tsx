@@ -23,19 +23,20 @@ import type { Order, OrderStatus } from '@/types';
 import { toast } from 'sonner';
 
 export function OrdersTable() {
-  const { query, filters, setPage, setSearch, setStatus, setTurnaround, setDateRange, sorting, setSorting } = useOrders();
+  const { query, filters, setPage, setSearch, setStatus, setTurnaround, setDateRange, setNeedsManualUpdate, sorting, setSorting } = useOrders();
   const cancelMutation = useCancelOrder();
 
   const [statusDialogOrder, setStatusDialogOrder] = useState<Order | null>(null);
   const [cancelOrder, setCancelOrder] = useState<Order | null>(null);
 
-  const hasActiveFilters = !!(filters.search || filters.status || filters.turnaround || filters.date_from);
+  const hasActiveFilters = !!(filters.search || filters.status || filters.turnaround || filters.date_from || filters.needs_manual_update);
 
   function clearFilters() {
     setSearch('');
     setStatus(undefined);
     setTurnaround(undefined);
     setDateRange(undefined, undefined);
+    setNeedsManualUpdate(false);
   }
 
   async function handleCancel() {
@@ -85,6 +86,7 @@ export function OrdersTable() {
         <div className="flex flex-col items-start gap-1">
           <StatusBadge status={row.original.status as OrderStatus} />
           {row.original.refund_unconfirmed && <Badge label="Refund unconfirmed" variant="danger" />}
+          {row.original.needs_manual_update && <Badge label="Needs manual update" variant="warning" />}
         </div>
       ),
     },
@@ -179,6 +181,8 @@ export function OrdersTable() {
             onStatus={setStatus}
             onTurnaround={setTurnaround}
             onDateRange={setDateRange}
+            needsManualUpdate={!!filters.needs_manual_update}
+            onNeedsManualUpdate={setNeedsManualUpdate}
             onClear={clearFilters}
             hasActiveFilters={hasActiveFilters}
           />
