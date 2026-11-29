@@ -2,6 +2,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   getOrders,
   getOrder,
@@ -18,9 +19,13 @@ import type { SortingState } from '@tanstack/react-table';
 import type { CreateRefundRequest, ResolveRefundRequest } from '@/types';
 
 export function useOrders(initialFilters: OrderFilters = {}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [filters, setFilters] = useState<OrderFilters>({
     page: 1,
     page_size: 20,
+    needs_manual_update: searchParams.get('needs_manual_update') === 'true' || undefined,
     ...initialFilters,
   });
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -56,7 +61,16 @@ export function useOrders(initialFilters: OrderFilters = {}) {
     setFilters((f) => ({ ...f, date_from: from, date_to: to, page: 1 }));
   }
 
-  return { query, filters, setPage, setSearch, setStatus, setTurnaround, setDateRange, sorting, setSorting };
+  function setNeedsManualUpdate(value: boolean) {
+    setFilters((f) => ({ ...f, needs_manual_update: value || undefined, page: 1 }));
+    const params = new URLSearchParams(searchParams.toString());
+    if (value) params.set('needs_manual_update', 'true');
+    else params.delete('needs_manual_update');
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
+  return { query, filters, setPage, setSearch, setStatus, setTurnaround, setDateRange, setNeedsManualUpdate, sorting, setSorting };
 }
 
 export function useUpdateOrderStatus() {

@@ -138,6 +138,9 @@ export interface Order {
   customer_id: number | null;
   customer_name: string | null;
   customer_email: string | null;
+  customer_phone: string | null;
+  customer_whatsapp_opt_in: boolean;
+  needs_manual_update: boolean;
   total_amount: number;
   currency: string;
   coupon_code: string | null;
@@ -169,8 +172,12 @@ export interface OrderWithDetails extends Omit<Order, 'turnaround'> {
   coupon_snapshot: CouponSnapshot | null;
   coupon_applied_to: { eligible: number; total: number } | null;
   customer_name: string;
+  /** Full name, else shipping address name, else null. Never "Unknown". Used for SMS greetings. */
+  contact_name: string | null;
   customer_email: string;
   customer_phone: string;
+  /** User phone, falling back to the shipping address phone. Used for tel:/sms: links. */
+  contact_phone: string | null;
   customer_total_orders: number;
   turnaround: string | string[];
   items: OrderItem[];
@@ -196,6 +203,7 @@ export interface OrderFilters {
   status?: OrderStatus;
   turnaround?: string;
   customer_id?: number;
+  needs_manual_update?: boolean;
   date_from?: string;
   date_to?: string;
   search?: string;

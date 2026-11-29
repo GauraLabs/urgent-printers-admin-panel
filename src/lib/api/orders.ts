@@ -41,6 +41,9 @@ function makeOrder(i: number): Order {
     customer_id: i % 50,
     customer_name: c.name,
     customer_email: c.email,
+    customer_phone: null,
+    customer_whatsapp_opt_in: false,
+    needs_manual_update: false,
     total_amount: Math.floor(2500 + (i * 1337) % 18000),
     currency: 'INR',
     coupon_code: i % 7 === 0 ? 'SAVE10' : null,
@@ -53,7 +56,7 @@ function makeOrder(i: number): Order {
   };
 }
 
-function normaliseListOrder(raw: Record<string, unknown>): Order {
+export function normaliseListOrder(raw: Record<string, unknown>): Order {
   return {
     id: String(raw.id),
     order_number: raw.order_number as string,
@@ -61,6 +64,9 @@ function normaliseListOrder(raw: Record<string, unknown>): Order {
     customer_id: raw.customer_id != null ? Number(raw.customer_id) : null,
     customer_name: (raw.customer_name as string | null) ?? null,
     customer_email: (raw.customer_email as string | null) ?? null,
+    customer_phone: (raw.customer_phone as string | null) ?? null,
+    customer_whatsapp_opt_in: raw.customer_whatsapp_opt_in === true,
+    needs_manual_update: raw.needs_manual_update === true,
     total_amount: Number(raw.total_amount) || 0,
     currency: 'INR',
     coupon_code: (raw.coupon_code as string | null) ?? null,
@@ -80,6 +86,7 @@ export async function getOrders(filters: OrderFilters = {}): Promise<OrdersListR
     ...(filters.status ? { status: filters.status } : {}),
     ...(filters.search ? { search: filters.search } : {}),
     ...(filters.customer_id ? { customer_id: filters.customer_id } : {}),
+    ...(filters.needs_manual_update ? { needs_manual_update: 'true' } : {}),
   };
   Object.keys(params).forEach((k) => params[k] === undefined && delete params[k]);
   const raw = await get<{
@@ -139,7 +146,7 @@ function normaliseAppliedTo(v: unknown): { eligible: number; total: number } | n
   return eligible != null && total != null ? { eligible, total } : null;
 }
 
-function normaliseOrder(raw: Record<string, unknown>): OrderWithDetails {
+export function normaliseOrder(raw: Record<string, unknown>): OrderWithDetails {
   const normaliseId = (v: unknown): string => String(v);
 
   const items = ((raw.items as Record<string, unknown>[] | null) ?? []).map((item) => ({
@@ -198,8 +205,12 @@ function normaliseOrder(raw: Record<string, unknown>): OrderWithDetails {
     status: raw.status as import('@/types').OrderStatus,
     customer_id: raw.customer_id != null ? Number(raw.customer_id) : null,
     customer_name: raw.customer_name as string,
+    contact_name: typeof raw.contact_name === 'string' && raw.contact_name.trim() ? raw.contact_name : null,
     customer_email: raw.customer_email as string,
     customer_phone: (raw.customer_phone as string) ?? '',
+    customer_whatsapp_opt_in: raw.customer_whatsapp_opt_in === true,
+    needs_manual_update: raw.needs_manual_update === true,
+    contact_phone: (raw.contact_phone as string | null) || null,
     customer_total_orders: raw.customer_total_orders as number,
     total_amount: Number(raw.total_amount ?? 0),
     currency: 'INR',

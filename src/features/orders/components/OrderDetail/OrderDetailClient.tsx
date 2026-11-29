@@ -13,6 +13,7 @@ import { OrderPayment } from './OrderPayment';
 import { OrderShipping } from './OrderShipping';
 import { OrderNotes } from './OrderNotes';
 import { OrderCoupon } from './OrderCoupon';
+import { ContactCustomerActions } from './ContactCustomerActions';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { PageSkeleton } from '@/components/common/LoadingSkeleton';
 import { formatPrice } from '@/lib/utils/formatPrice';
@@ -100,6 +101,17 @@ export function OrderDetailClient({ id }: { id: string }) {
             customer_phone={order.customer_phone}
             customer_total_orders={order.customer_total_orders}
           />
+          {(order.needs_manual_update || order.contact_phone) && (
+            <ContactCustomerActions
+              orderId={order.id}
+              orderNumber={order.order_number}
+              orderStatus={order.status}
+              customerName={order.contact_name}
+              contactPhone={order.contact_phone}
+              needsManualUpdate={order.needs_manual_update}
+              shipping={order.shipping}
+            />
+          )}
           <OrderPayment payment={order.payment} />
           <OrderShipping
             address={order.shipping_address}

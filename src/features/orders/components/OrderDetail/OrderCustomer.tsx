@@ -22,7 +22,7 @@ export function OrderCustomer({ customer_id, customer_name, customer_email, cust
         </div>
         <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
           <Mail className="h-3.5 w-3.5 text-[var(--text-muted)] flex-shrink-0" />
-          {customer_email}
+          {customer_email || <span className="text-[var(--text-muted)]">No email on file</span>}
         </div>
         {customer_phone && (
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
