@@ -9,6 +9,8 @@ import {
   updateOrderStatus,
   addOrderNote,
   cancelOrder,
+  notifyOrderDelay,
+  type DelayNoticeRequest,
   presignProof,
   getOrderProofs,
   sendProofForApproval,
@@ -89,6 +91,16 @@ export function useAddOrderNote() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, content }: { id: string; content: string }) => addOrderNote(id, content),
+    onSuccess: (_, { id }) => {
+      qc.invalidateQueries({ queryKey: ['order', id] });
+    },
+  });
+}
+
+export function useNotifyOrderDelay() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & DelayNoticeRequest) => notifyOrderDelay(id, body),
     onSuccess: (_, { id }) => {
       qc.invalidateQueries({ queryKey: ['order', id] });
     },

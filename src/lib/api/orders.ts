@@ -298,6 +298,28 @@ export async function addOrderNote(id: string, content: string): Promise<{ succe
   return { success: true };
 }
 
+export interface DelayNoticeRequest {
+  reason: string | null;
+  new_expected_date: string | null;
+}
+
+export interface DelayNoticeResult {
+  order_id: string;
+  notified_at: string;
+  customer_has_email: boolean;
+  estimated_delivery_date: string | null;
+}
+
+export async function notifyOrderDelay(id: string, body: DelayNoticeRequest): Promise<DelayNoticeResult> {
+  const raw = await post<Record<string, unknown>>(`/admin/orders/${id}/notify-delay`, body);
+  return {
+    order_id: String(raw.order_id),
+    notified_at: raw.notified_at as string,
+    customer_has_email: raw.customer_has_email === true,
+    estimated_delivery_date: (raw.estimated_delivery_date as string | null) ?? null,
+  };
+}
+
 export async function cancelOrder(id: string, reason: string): Promise<{ success: boolean }> {
   await post(`/admin/orders/${id}/cancel`, { reason });
   return { success: true };
