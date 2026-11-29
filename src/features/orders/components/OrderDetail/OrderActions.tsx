@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { RefreshCw, XCircle, DollarSign, Truck, CheckCircle, LifeBuoy } from 'lucide-react';
+import { RefreshCw, XCircle, DollarSign, Truck, CheckCircle, LifeBuoy, BellRing } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { UpdateStatusDialog } from '../UpdateStatusDialog';
 import { RefundDialog } from '../RefundDialog';
+import { NotifyDelayDialog } from '../NotifyDelayDialog';
+import { canNotifyDelay } from '../../utils/delayNotice';
 import { ResolveRefundDialog } from '../ResolveRefundDialog';
 import { usePermissions } from '@/hooks/usePermissions';
 import { canRefundOrder, canResolveRefund } from '../../utils/refundState';
@@ -33,13 +35,16 @@ export function OrderActions({ order }: OrderActionsProps) {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [shipOpen, setShipOpen] = useState(false);
   const [resolveOpen, setResolveOpen] = useState(false);
-  const { can, isSuperAdmin } = usePermissions();
+  const [delayOpen, setDelayOpen] = useState(false);
+  const [delayRecent, setDelayRecent] = useState(false);
+  const { can, isSuperAdmin, canEditOrders } = usePermissions();
   const cancelMutation = useCancelOrder();
   const statusMutation = useUpdateOrderStatus();
 
   const quickActions = QUICK_ACTIONS[order.status] ?? [];
   const canCancel = !['cancelled', 'refunded', 'delivered'].includes(order.status);
   const canRefund = (can('orders.refund') || can('payments.refund')) && canRefundOrder(order);
+  const showDelay = canNotifyDelay(order.status, canEditOrders);
   const canResolve = canResolveRefund(order, isSuperAdmin);
 
   async function applyQuickAction(nextStatus: OrderStatus) {
@@ -105,6 +110,18 @@ export function OrderActions({ order }: OrderActionsProps) {
             </Button>
           )}
 
+          {showDelay && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setDelayOpen(true)}
+              disabled={delayRecent}
+            >
+              <BellRing className="h-4 w-4" />
+              {delayRecent ? 'Already notified recently' : 'Notify of delay'}
+            </Button>
+          )}
+
           {canResolve && (
             <Button
               variant="outline"
@@ -157,6 +174,17 @@ export function OrderActions({ order }: OrderActionsProps) {
         maxAmount={order.payment.amount}
         onResolveRequested={canResolve ? () => setResolveOpen(true) : undefined}
       />
+
+      {showDelay && (
+        <NotifyDelayDialog
+          open={delayOpen}
+          onOpenChange={setDelayOpen}
+          orderId={order.id}
+          orderNumber={order.order_number}
+          customerHasEmail={Boolean(order.customer_email?.trim())}
+          onRecentlyNotified={() => setDelayRecent(true)}
+        />
+      )}
 
       <ResolveRefundDialog
         open={resolveOpen}
