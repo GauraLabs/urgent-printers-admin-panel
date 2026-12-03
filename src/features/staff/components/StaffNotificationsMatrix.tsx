@@ -21,6 +21,9 @@ import type { ApiError } from '@/types';
 const EVENT_TABS: { value: NotificationEventType; label: string }[] = [
   { value: 'order.created', label: 'New Order Placed' },
   { value: 'order.status_changed', label: 'Order Status Changed' },
+  { value: 'proof.rejected', label: 'Proof Changes' },
+  { value: 'order.refund_needed', label: 'Refund Required' },
+  { value: 'shipment.problem', label: 'Shipment Problem' },
 ];
 
 const CHANNELS: { key: NotificationChannel; label: string; icon: React.ElementType; requiresPhone?: boolean }[] = [
@@ -32,6 +35,10 @@ const CHANNELS: { key: NotificationChannel; label: string; icon: React.ElementTy
 ];
 
 function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventType }) {
+  const whatsappOnly = !(eventType === 'order.created' || eventType === 'order.status_changed');
+  const channels = eventType === 'order.created' || eventType === 'order.status_changed'
+    ? CHANNELS
+    : CHANNELS.filter(({ key }) => key === 'whatsapp');
   const { data, isLoading } = useStaffNotificationPreferences(eventType);
   const toggleMutation = useToggleStaffNotificationPreference(eventType);
   const [pendingCell, setPendingCell] = useState<string | null>(null);
@@ -73,6 +80,15 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
 
   return (
     <div className="space-y-3">
+      {whatsappOnly && (
+        <div className="flex items-start gap-2 px-3 py-2 rounded-lg bg-muted/40 text-[12px] text-muted-foreground">
+          <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
+          <p>
+            This alert is sent over WhatsApp only. It always appears in the in-app notification bell for all
+            eligible staff, regardless of these settings.
+          </p>
+        </div>
+      )}
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-[12px]">
           <thead>
@@ -80,11 +96,14 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
               <th className="px-4 py-3 text-left font-semibold text-muted-foreground w-56 sticky left-0 bg-muted/50">
                 Staff Member
               </th>
-              {CHANNELS.map((ch) => {
+              {channels.map((ch) => {
                 const Icon = ch.icon;
                 return (
                   <th key={ch.key} className="px-3 py-3 text-center font-semibold text-foreground whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className="inline-flex items-center gap-1.5"
+                      title={whatsappOnly ? 'WhatsApp-only alert. Also always shown in the in-app bell.' : undefined}
+                    >
                       <Icon className="h-3.5 w-3.5" />
                       {ch.label}
                     </span>
@@ -100,7 +119,7 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
                   <p className="font-medium text-foreground">{staff.name}</p>
                   <p className="text-[11px] text-muted-foreground">{staff.email}</p>
                 </td>
-                {CHANNELS.map((ch) => {
+                {channels.map((ch) => {
                   const disabled = ch.requiresPhone === true && !staff.has_phone_number;
                   const key = cellKey(staff.admin_user_id, ch.key);
                   const isPending = pendingCell === key && toggleMutation.isPending;

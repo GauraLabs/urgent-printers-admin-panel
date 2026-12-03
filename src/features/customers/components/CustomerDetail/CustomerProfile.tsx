@@ -1,5 +1,5 @@
 import { CustomerStatusBadge } from '@/components/common/StatusBadge';
-import { Mail, Phone, Calendar, Globe, FileText, CheckCircle2, XCircle } from 'lucide-react';
+import { Mail, Phone, Calendar, Globe, FileText, CheckCircle2, XCircle, MessageCircle } from 'lucide-react';
 import { formatDate } from '@/lib/utils/formatDate';
 import { formatPrice } from '@/lib/utils/formatPrice';
 import { cn } from '@/lib/utils/cn';
@@ -12,6 +12,30 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
       <span className="text-xs text-[var(--text-primary)] text-right flex-1">{value}</span>
     </div>
   );
+}
+
+function WhatsAppStatus({ customer }: { customer: CustomerWithDetails }) {
+  if (customer.whatsapp_opt_in) {
+    return (
+      <span className="inline-flex flex-col items-end gap-0.5">
+        <span className="inline-flex items-center gap-1.5 font-medium text-green-600">
+          <MessageCircle className="h-3.5 w-3.5" /> Opted in
+        </span>
+        {customer.whatsapp_opt_in_at && (
+          <span className="text-[11px] text-[var(--text-muted)]">since {formatDate(customer.whatsapp_opt_in_at)}</span>
+        )}
+      </span>
+    );
+  }
+  if (customer.whatsapp_opted_out_at) {
+    return (
+      <span className="inline-flex flex-col items-end gap-0.5">
+        <span className="font-medium text-[var(--danger)]">Opted out</span>
+        <span className="text-[11px] text-[var(--text-muted)]">on {formatDate(customer.whatsapp_opted_out_at)}</span>
+      </span>
+    );
+  }
+  return <span className="text-[var(--text-muted)]">Not opted in</span>;
 }
 
 export function CustomerProfile({ customer }: { customer: CustomerWithDetails }) {
@@ -32,6 +56,7 @@ export function CustomerProfile({ customer }: { customer: CustomerWithDetails })
           ) : '—'
         } />
         <Row label="Phone" value={customer.phone ?? '—'} />
+        <Row label="WhatsApp updates" value={<WhatsAppStatus customer={customer} />} />
         <Row label="Status" value={
           <CustomerStatusBadge status={customer.status} />
         } />

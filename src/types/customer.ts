@@ -25,6 +25,9 @@ export interface Customer {
   avg_order_value: number;
   last_order_at: string | null;
   email_verified: boolean;
+  whatsapp_opt_in: boolean;
+  whatsapp_opt_in_at: string | null;
+  whatsapp_opted_out_at: string | null;
   joined_at: string;
   updated_at: string;
 }
