@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { type ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
-import { MoreHorizontal, Eye, ShieldOff, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
+import { MoreHorizontal, Eye, ShieldOff, ShieldCheck, CheckCircle2, XCircle, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { DataTable } from '@/components/common/DataTable';
 import { SearchInput } from '@/components/common/SearchInput';
@@ -57,9 +57,16 @@ export function CustomersTable() {
               {initials}
             </div>
             <div className="min-w-0">
-              <Link href={ROUTES.CUSTOMER_DETAIL(c.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline block truncate">
-                {c.name}
-              </Link>
+              <div className="flex items-center gap-1.5">
+                <Link href={ROUTES.CUSTOMER_DETAIL(c.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline block truncate">
+                  {c.name}
+                </Link>
+                {c.whatsapp_opt_in && (
+                  <span title="Opted in to WhatsApp updates" aria-label="Opted in to WhatsApp updates" className="flex-shrink-0">
+                    <MessageCircle className="h-3 w-3 text-green-600" />
+                  </span>
+                )}
+              </div>
               <div className="flex items-center gap-1">
                 {c.email ? (
                   <>

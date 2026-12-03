@@ -8,7 +8,7 @@ import { get, put } from './client';
 
 export type NotificationChannel = 'in_app' | 'email' | 'sms' | 'push' | 'whatsapp';
 
-export type NotificationEventType = 'order.created' | 'order.status_changed';
+export type NotificationEventType = 'order.created' | 'order.status_changed' | 'proof.rejected' | 'order.refund_needed' | 'shipment.problem';
 
 export interface StaffNotificationPreferenceItem {
   admin_user_id: string;
