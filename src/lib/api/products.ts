@@ -1,11 +1,13 @@
 import { get, post, patch, del } from './client';
 import { DEFAULT_UNIT_LABEL } from '@/lib/utils/unitLabel';
-import type { Product, ProductPricingTier, ProductDiscountSummary, ProductSummary, ProductsListResponse, ProductFilters, ProductSideOption, CustomizationMode } from '@/types';
+import type { Product, ProductPricingTier, ProductDiscountSummary, ProductSummary, ProductsListResponse, ProductFilters, ProductSideOption, CustomizationMode, StockStatus } from '@/types';
 
 // ── Normalizer ────────────────────────────────────────────────────────────────
 type RawTier = Omit<ProductPricingTier, 'mrp_per_unit'> & { mrp_per_unit?: number | null };
 
-type RawProduct = Omit<Product, 'id' | 'category_id' | 'sides_options' | 'pricing_tiers' | 'discount' | 'discount_starts_at' | 'discount_ends_at' | 'unit_label' | 'listing_quantity' | 'min_order_quantity' | 'max_order_quantity'> & {
+type RawProduct = Omit<Product, 'id' | 'category_id' | 'sides_options' | 'pricing_tiers' | 'discount' | 'discount_starts_at' | 'discount_ends_at' | 'unit_label' | 'listing_quantity' | 'min_order_quantity' | 'max_order_quantity' | 'stock_status' | 'in_stock'> & {
+  stock_status?: StockStatus | null;
+  in_stock?: boolean;
   unit_label?: string;
   listing_quantity?: number | null;
   min_order_quantity?: number | null;
@@ -34,6 +36,8 @@ function normalize(raw: RawProduct): ProductSummary {
     listing_quantity: raw.listing_quantity ?? null,
     min_order_quantity: raw.min_order_quantity ?? null,
     max_order_quantity: raw.max_order_quantity ?? null,
+    stock_status: raw.stock_status ?? null,
+    in_stock: raw.in_stock ?? true,
     category_id: raw.category_id != null ? String(raw.category_id) : null,
     sides_options: (raw.sides_options ?? []).map(normalizeSide),
     pricing_tiers: raw.pricing_tiers.map((t) => ({ ...t, mrp_per_unit: t.mrp_per_unit ?? null })),
@@ -70,6 +74,7 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
     params.include_descendants = true;
   }
   if (filters.status) params.status = filters.status;
+  if (filters.stock) params.stock = filters.stock;
   if (filters.q) params.q = filters.q;
   if (filters.sort) params.sort = filters.sort;
 
@@ -112,6 +117,7 @@ export interface ProductPayload {
   video_key?: string | null;
   track_inventory?: boolean;
   stock_quantity?: number | null;
+  expected_stock_quantity?: number;
   low_stock_threshold?: number | null;
   customization_mode?: CustomizationMode;
   template_fields?: object[];
@@ -124,6 +130,13 @@ export async function createProduct(data: ProductPayload): Promise<ProductSummar
 
 export async function updateProduct(id: string, data: ProductPayload): Promise<ProductSummary> {
   const raw = await patch<RawProduct>(`/admin/products/${id}`, data);
+  return normalize(raw);
+}
+
+export type StockUpdate = { adjust: number } | { set: number; expected?: number };
+
+export async function updateProductStock(id: string, data: StockUpdate): Promise<ProductSummary> {
+  const raw = await patch<RawProduct>(`/admin/products/${id}/stock`, data);
   return normalize(raw);
 }
 

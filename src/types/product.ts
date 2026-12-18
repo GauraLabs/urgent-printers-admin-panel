@@ -1,5 +1,7 @@
 export type ProductStatus = 'draft' | 'active' | 'archived';
 // Backend enum: 'none' is the "no badge" value, not null
+export type StockStatus = 'out' | 'low' | 'in';
+export type StockFilter = StockStatus;
 export type ProductBadge = 'none' | 'bestseller' | 'new' | 'sale' | 'popular';
 export type SizeUnit = 'mm' | 'cm' | 'in' | 'ft';
 export type CustomizationMode = 'artwork' | 'template' | 'both' | 'none';
@@ -156,6 +158,8 @@ export interface Product {
   track_inventory: boolean;
   stock_quantity: number | null;
   low_stock_threshold: number | null;
+  stock_status: StockStatus | null;
+  in_stock: boolean;
   // stats
   rating: number;
   review_count: number;
@@ -179,6 +183,7 @@ export interface ProductsListResponse {
 export interface ProductFilters {
   status?: ProductStatus;
   category_id?: string;
+  stock?: StockFilter;
   q?: string;
   sort?: string;
   page?: number;
