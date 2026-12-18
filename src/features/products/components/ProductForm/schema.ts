@@ -215,6 +215,7 @@ export function buildProductPayload(
   v: ProductFormValues,
   status: ProductStatus,
   original?: OriginalDiscountWindow,
+  expectedStock?: number | null,
 ) {
   const payload = {
     name: v.name,
@@ -246,6 +247,8 @@ export function buildProductPayload(
     video_key: v.video_key ?? null,
     track_inventory: v.track_inventory ?? false,
     stock_quantity: v.stock_quantity ?? null,
+    // Omitted when the loaded stock was null: nothing can have been reserved yet, so there is nothing to guard.
+    ...(expectedStock != null ? { expected_stock_quantity: expectedStock } : {}),
     low_stock_threshold: v.low_stock_threshold ?? null,
     customization_mode: v.customization_mode,
     template_fields: v.template_fields ?? [],

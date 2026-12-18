@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { type ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
-import { Plus, MoreHorizontal, Pencil, Trash2, Star, Percent, FolderInput } from 'lucide-react';
+import { Plus, MoreHorizontal, Pencil, Trash2, Star, Percent, FolderInput, Boxes } from 'lucide-react';
 import { toast } from 'sonner';
 import { DataTable } from '@/components/common/DataTable';
 import { SearchInput } from '@/components/common/SearchInput';
@@ -19,6 +19,8 @@ import {
 import { useProducts, useDeleteProduct } from '../hooks/useProducts';
 import { useCategories } from '@/features/categories/hooks/useCategories';
 import { ProductStatusBadge, ProductBadgeLabel, Badge } from '@/components/common/StatusBadge';
+import { StockBadge } from './StockBadge';
+import { StockEditDialog } from './StockEditDialog';
 import { BulkDiscountDialog } from './BulkDiscountDialog';
 import { BulkMoveCategoryDialog } from './BulkMoveCategoryDialog';
 import { categoryOptions, categoryPath } from '@/features/categories/utils/categoryTree';
@@ -27,7 +29,7 @@ import { formatPrice } from '@/lib/utils/formatPrice';
 import { formatDate } from '@/lib/utils/formatDate';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants/routes';
-import type { ProductSummary, ProductStatus, BulkDiscountAction } from '@/types';
+import type { ProductSummary, ProductStatus, StockFilter, BulkDiscountAction } from '@/types';
 
 const DISCOUNT_CHIP = {
   scheduled: { label: 'Scheduled', variant: 'info' },
@@ -49,12 +51,13 @@ export function DiscountChip({ product }: { product: ProductSummary }) {
 }
 
 export function ProductsTable() {
-  const { query, filters, sorting, setSorting, setPage, setSearch, setStatus, setCategory } = useProducts();
+  const { query, filters, sorting, setSorting, setPage, setSearch, setStatus, setStock, setCategory } = useProducts();
   const { data: categories } = useCategories();
   const deleteMutation = useDeleteProduct();
   const [deleteProduct, setDeleteProduct] = useState<ProductSummary | null>(null);
   const { canManageProducts } = usePermissions();
   const [moveSelected, setMoveSelected] = useState<{ rows: ProductSummary[]; clear: () => void } | null>(null);
+  const [stockEdit, setStockEdit] = useState<ProductSummary | null>(null);
   const [bulk, setBulk] = useState<{ action: BulkDiscountAction; selected: ProductSummary[] } | null>(null);
 
   async function handleDelete() {
@@ -129,6 +132,20 @@ export function ProductsTable() {
       },
     },
     {
+      id: 'stock',
+      header: 'Stock',
+      cell: ({ row }) => {
+        const p = row.original;
+        if (!p.track_inventory) return <span className="text-xs text-[var(--text-muted)]">Not tracked</span>;
+        return (
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium tabular-nums">{p.stock_quantity ?? 0}</span>
+            <StockBadge status={p.stock_status} />
+          </div>
+        );
+      },
+    },
+    {
       id: 'discount',
       header: 'Discount',
       cell: ({ row }) => <DiscountChip product={row.original} />,
@@ -162,6 +179,11 @@ export function ProductsTable() {
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </Link>
               </DropdownMenuItem>
+              {canManageProducts && p.track_inventory && (
+                <DropdownMenuItem onClick={() => setStockEdit(p)}>
+                  <Boxes className="h-3.5 w-3.5" /> Update stock
+                </DropdownMenuItem>
+              )}
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() => setDeleteProduct(p)}
@@ -222,6 +244,15 @@ export function ProductsTable() {
                 <SelectItem value="archived">Archived</SelectItem>
               </SelectContent>
             </Select>
+            <Select value={filters.stock ?? ''} onValueChange={(v) => setStock(v ? v as StockFilter : undefined)}>
+              <SelectTrigger size="sm" className="w-36" aria-label="Filter by stock"><SelectValue placeholder="All stock">{(v: string | null) => ({ out: 'Out of stock', low: 'Low', in: 'In stock' } as Record<string, string>)[v ?? ''] ?? 'All stock'}</SelectValue></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">All stock</SelectItem>
+                <SelectItem value="out">Out of stock</SelectItem>
+                <SelectItem value="low">Low</SelectItem>
+                <SelectItem value="in">In stock</SelectItem>
+              </SelectContent>
+            </Select>
             {canManageProducts && (
               <Button type="button" size="sm" variant="outline" onClick={() => setBulk({ action: 'apply', selected: [] })}>
                 <Percent className="h-3.5 w-3.5" /> Bulk discount…
@@ -237,6 +268,10 @@ export function ProductsTable() {
           </div>
         }
       />
+
+      {stockEdit && (
+        <StockEditDialog key={stockEdit.id} product={stockEdit} onOpenChange={(v) => { if (!v) setStockEdit(null); }} />
+      )}
 
       {bulk && (
         <BulkDiscountDialog

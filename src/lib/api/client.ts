@@ -106,7 +106,7 @@ function toApiError(error: AxiosError): ApiError {
   // AppError subclasses / array for raw pydantic validation errors) or
   // { status, error, message: "..." } (custom envelope). Try both.
   const data = error.response?.data as
-    | { detail?: unknown; message?: string; error?: string }
+    | { detail?: unknown; message?: string; error?: string; current_stock_quantity?: number }
     | undefined;
   return {
     message:
@@ -116,6 +116,7 @@ function toApiError(error: AxiosError): ApiError {
       'An unexpected error occurred',
     status: error.response?.status ?? 0,
     code: data?.error,
+    current_stock_quantity: data?.current_stock_quantity,
     fields: parseValidationDetail(data?.detail),
   };
 }

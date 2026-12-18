@@ -65,6 +65,8 @@ export function ProductForm({ product }: ProductFormProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const mediaRef = useRef<MediaSectionHandle>(null);
+  // The stock the form last synced with the server; sent on every save so a stale form cannot overwrite live stock.
+  const loadedStockRef = useRef<number | null>(product?.stock_quantity ?? null);
   const { data: categories } = useCategories();
 
   // Maps a top-level Zod error key to the collapsed-by-default Section it
@@ -252,13 +254,33 @@ export function ProductForm({ product }: ProductFormProps) {
       return;
     }
 
-    const payload = buildProductPayload(v, status, original);
+    const payload = buildProductPayload(v, status, original, product ? loadedStockRef.current : null);
     try {
-      await saveMutation.mutateAsync({ id: product?.id, data: payload });
+      const saved = await saveMutation.mutateAsync({ id: product?.id, data: payload });
+      if (product) {
+        loadedStockRef.current = saved.stock_quantity;
+        if (saved.stock_quantity !== (v.stock_quantity ?? null)) {
+          setValue('stock_quantity', saved.stock_quantity, { shouldDirty: false });
+        }
+      }
       toast.success(product ? 'Product updated' : 'Product created');
       if (!product) router.push(ROUTES.PRODUCTS);
     } catch (err) {
       const apiErr = err as ApiError;
+      if (apiErr.code === 'stock_changed') {
+        const current = apiErr.current_stock_quantity;
+        const msg = current != null
+          ? `Nothing was saved: stock changed since you opened this page (now ${current}). The live stock is shown here; review it and save again.`
+          : 'Nothing was saved: stock changed since you opened this page. Reload the product, review the live stock and save again.';
+        if (current != null) {
+          loadedStockRef.current = current;
+          setValue('stock_quantity', current, { shouldDirty: true });
+        }
+        form.setError('stock_quantity', { type: 'server', message: msg });
+        toast.error(msg);
+        onInvalid({ stock_quantity: { type: 'server', message: msg } });
+        return;
+      }
       // 422 (Zod-mirroring pydantic validation) and 409 (e.g. duplicate slug
       // ConflictError) both carry a specific, actionable detail string —
       // surface it. Anything else (5xx, network errors) falls back to a
