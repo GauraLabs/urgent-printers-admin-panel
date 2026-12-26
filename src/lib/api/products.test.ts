@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getProduct, updateProduct } from './products';
+import { getProduct, getProducts, updateProduct, updateProductStock } from './products';
 import * as client from './client';
 
 vi.mock('./client');
@@ -49,5 +49,29 @@ describe('products API normaliser', () => {
     mocked.get.mockResolvedValue({ ...RAW, sides_options: ['Single Sided', { label: 'Double', is_default: false, price_multiplier: 1.35 }, { label: 'Off', is_active: false, is_default: false, price_multiplier: 1 }] });
     const p = await getProduct('5');
     expect(p.sides_options.map((s) => s.is_active)).toEqual([true, true, false]);
+  });
+});
+
+describe('stock API', () => {
+  it('normalises stock_status/in_stock with safe defaults', async () => {
+    mocked.get.mockResolvedValue({ ...RAW, stock_status: 'out', in_stock: false });
+    const p = await getProduct('5');
+    expect([p.stock_status, p.in_stock]).toEqual(['out', false]);
+    mocked.get.mockResolvedValue(RAW);
+    const q = await getProduct('5');
+    expect([q.stock_status, q.in_stock]).toEqual([null, true]);
+  });
+
+  it('passes the stock filter on the list call', async () => {
+    mocked.get.mockResolvedValue({ items: [], page: 1, page_size: 20, total: 0, total_pages: 0 });
+    await getProducts({ stock: 'low' });
+    expect(mocked.get.mock.calls[0][1]).toMatchObject({ stock: 'low' });
+  });
+
+  it('PATCHes /stock and returns the normalised product', async () => {
+    mocked.patch.mockResolvedValue({ ...RAW, id: 9 });
+    const p = await updateProductStock('9', { set: 5, expected: 3 });
+    expect(mocked.patch).toHaveBeenCalledWith('/admin/products/9/stock', { set: 5, expected: 3 });
+    expect(p.id).toBe('9');
   });
 });

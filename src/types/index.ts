@@ -255,6 +255,8 @@ export interface ApiError {
   message: string;
   status: number;
   code?: string;
+  /** Live stock returned with a 409 `stock_changed`. */
+  current_stock_quantity?: number;
   /** Per-field pydantic errors (422 `detail` array); empty for coded/other errors. */
   fields?: Array<{ path: string; message: string }>;
 }

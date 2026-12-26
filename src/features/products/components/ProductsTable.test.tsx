@@ -33,9 +33,10 @@ vi.mock('../hooks/useProducts', () => ({
   useProducts: () => ({
     query: { data: { items: source.items, total: source.items.length }, isLoading: false },
     filters: { page: 1, page_size: 20 }, sorting: [], setSorting: vi.fn(), setPage: vi.fn(),
-    setSearch: vi.fn(), setStatus: vi.fn(), setCategory: vi.fn(),
+    setSearch: vi.fn(), setStatus: vi.fn(), setCategory: vi.fn(), setStock: vi.fn(),
   }),
   useDeleteProduct: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useUpdateStock: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 
 function renderTable() {
@@ -55,5 +56,19 @@ describe('lowest tier price column', () => {
   it('shows the plain price for ordinary products', () => {
     renderTable();
     expect(screen.getAllByText('₹9').length).toBeGreaterThan(0);
+  });
+});
+
+describe('stock column', () => {
+  it('shows the count with an Out of stock / Low / In stock badge and Not tracked otherwise', () => {
+    const mk = (id: string, track: boolean, qty: number | null, st: 'out' | 'low' | 'in' | null) =>
+      ({ ...product(id, 'none', null), track_inventory: track, stock_quantity: qty, stock_status: st }) as unknown as ProductSummary;
+    source.items = [mk('1', true, 0, 'out'), mk('2', true, 5, 'low'), mk('3', true, 90, 'in'), mk('4', false, null, null)];
+    renderTable();
+    expect(screen.getByText('Out of stock')).toBeInTheDocument();
+    expect(screen.getByText('Low')).toBeInTheDocument();
+    expect(screen.getByText('In stock')).toBeInTheDocument();
+    expect(screen.getByText('Not tracked')).toBeInTheDocument();
+    expect(screen.getByLabelText('Filter by stock')).toBeInTheDocument();
   });
 });

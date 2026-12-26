@@ -4,6 +4,7 @@ import { useId } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 import { Switch } from '@/components/ui/switch';
 import { Package, AlertTriangle } from 'lucide-react';
+import { effectiveMinOrder, previewStockStatus } from '../../utils/stock';
 import type { ProductFormValues } from './index';
 
 interface Props { form: UseFormReturn<ProductFormValues> }
@@ -15,7 +16,10 @@ export function InventorySection({ form }: Props) {
   const tracking = watch('track_inventory') ?? false;
   const stock = watch('stock_quantity') ?? null;
   const threshold = watch('low_stock_threshold') ?? null;
-  const isLow = tracking && stock !== null && threshold !== null && stock <= threshold;
+  const minOrderValue = watch('min_order_quantity');
+  const tiers = watch('pricing_tiers');
+  const minOrder = effectiveMinOrder(minOrderValue, (tiers ?? []).map((t) => t.quantity));
+  const status = previewStockStatus(tracking, Number.isNaN(stock) ? null : stock, Number.isNaN(threshold) ? null : threshold, minOrder);
   const uid = useId();
   const trackingLabelId = `${uid}-tracking-label`;
   const stockId = `${uid}-stock`;
@@ -78,26 +82,34 @@ export function InventorySection({ form }: Props) {
               {errors.low_stock_threshold ? (
                 <p className="mt-1 text-[11px] text-[var(--danger)]">{errors.low_stock_threshold.message}</p>
               ) : (
-                <p className="mt-1 text-[11px] text-muted-foreground">Triggers a warning when stock falls below this.</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">Shows a Low badge when stock is at or below this.</p>
               )}
             </div>
           </div>
 
-          {/* Live status */}
-          {stock !== null && (
-            <div className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${
-              isLow
-                ? 'bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-amber-700 dark:text-amber-400'
-                : stock === 0
-                  ? 'bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 text-red-700 dark:text-red-400'
-                  : 'bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800/40 text-green-700 dark:text-green-400'
-            }`}>
-              {stock === 0 ? (
-                <><AlertTriangle className="h-3.5 w-3.5 flex-shrink-0" /> Out of stock — product will be hidden on the storefront.</>
-              ) : isLow ? (
-                <><AlertTriangle className="h-3.5 w-3.5 flex-shrink-0" /> Low stock — only {stock} units remaining.</>
+          <p className="text-[12px] text-muted-foreground">
+            Stock is the number of units still available to sell. It goes down automatically when an order is placed and is
+            restored if the order is cancelled or payment fails. If it drops below the minimum order quantity
+            ({minOrder} {minOrder === 1 ? 'unit' : 'units'}), the product shows as Out of stock and cannot be ordered.
+          </p>
+
+          {status && (
+            <div
+              data-testid="stock-status-banner"
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${
+                status === 'low'
+                  ? 'bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-amber-700 dark:text-amber-400'
+                  : status === 'out'
+                    ? 'bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 text-red-700 dark:text-red-400'
+                    : 'bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800/40 text-green-700 dark:text-green-400'
+              }`}
+            >
+              {status === 'out' ? (
+                <><AlertTriangle className="h-3.5 w-3.5 flex-shrink-0" /> Out of stock ({stock ?? 0} available, minimum order is {minOrder}). Customers cannot order it.</>
+              ) : status === 'low' ? (
+                <><AlertTriangle className="h-3.5 w-3.5 flex-shrink-0" /> Low stock: only {stock} units remaining.</>
               ) : (
-                <><Package className="h-3.5 w-3.5 flex-shrink-0" /> {stock} units in stock.</>
+                <><Package className="h-3.5 w-3.5 flex-shrink-0" /> In stock: {stock} units available.</>
               )}
             </div>
           )}

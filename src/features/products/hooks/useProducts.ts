@@ -4,8 +4,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { SortingState } from '@tanstack/react-table';
 import { bulkMoveProductsToCategory } from '@/lib/api/categories';
-import { getProducts, getProduct, createProduct, updateProduct, deleteProduct, type ProductPayload } from '@/lib/api/products';
-import type { ApiError, ProductFilters, ProductStatus } from '@/types';
+import { getProducts, getProduct, createProduct, updateProduct, deleteProduct, updateProductStock, type StockUpdate, type ProductPayload } from '@/lib/api/products';
+import type { ApiError, ProductFilters, ProductStatus, StockFilter } from '@/types';
 
 const PRODUCTS_KEY = ['products'];
 
@@ -43,6 +43,7 @@ export function useProducts() {
     setPage: (page: number) => setFilters((f) => ({ ...f, page })),
     setSearch: (q: string) => setFilters((f) => ({ ...f, q: q || undefined, page: 1 })),
     setStatus: (status: ProductStatus | undefined) => setFilters((f) => ({ ...f, status, page: 1 })),
+    setStock: (stock: StockFilter | undefined) => setFilters((f) => ({ ...f, stock, page: 1 })),
     setCategory: (category_id: string | undefined) => setFilters((f) => ({ ...f, category_id, page: 1 })),
   };
 }
@@ -67,6 +68,17 @@ export function useSaveProduct() {
     onSuccess: (_, { id }) => {
       qc.invalidateQueries({ queryKey: PRODUCTS_KEY });
       if (id) qc.invalidateQueries({ queryKey: ['product', id] });
+    },
+  });
+}
+
+export function useUpdateStock() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: StockUpdate }) => updateProductStock(id, data),
+    onSuccess: (_, { id }) => {
+      qc.invalidateQueries({ queryKey: PRODUCTS_KEY });
+      qc.invalidateQueries({ queryKey: ['product', id] });
     },
   });
 }
