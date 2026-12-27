@@ -18,12 +18,14 @@ import type { ApiError } from '@/types';
 
 // Adding a new event type later = one more entry here + a QUERY for each in
 // the parent (see EVENT_TABS below). No structural change to the matrix.
-const EVENT_TABS: { value: NotificationEventType; label: string }[] = [
-  { value: 'order.created', label: 'New Order Placed' },
-  { value: 'order.status_changed', label: 'Order Status Changed' },
+// `channels` omitted means WhatsApp only.
+const EVENT_TABS: { value: NotificationEventType; label: string; channels?: NotificationChannel[] }[] = [
+  { value: 'order.created', label: 'New Order Placed', channels: ['in_app', 'email', 'sms', 'whatsapp', 'push'] },
+  { value: 'order.status_changed', label: 'Order Status Changed', channels: ['in_app', 'email', 'sms', 'whatsapp', 'push'] },
   { value: 'proof.rejected', label: 'Proof Changes' },
   { value: 'order.refund_needed', label: 'Refund Required' },
   { value: 'shipment.problem', label: 'Shipment Problem' },
+  { value: 'whatsapp.team_requested', label: 'WhatsApp Team Request', channels: ['email', 'whatsapp', 'push'] },
 ];
 
 const CHANNELS: { key: NotificationChannel; label: string; icon: React.ElementType; requiresPhone?: boolean }[] = [
@@ -35,10 +37,9 @@ const CHANNELS: { key: NotificationChannel; label: string; icon: React.ElementTy
 ];
 
 function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventType }) {
-  const whatsappOnly = !(eventType === 'order.created' || eventType === 'order.status_changed');
-  const channels = eventType === 'order.created' || eventType === 'order.status_changed'
-    ? CHANNELS
-    : CHANNELS.filter(({ key }) => key === 'whatsapp');
+  const allowed = EVENT_TABS.find((tab) => tab.value === eventType)?.channels;
+  const whatsappOnly = !allowed;
+  const channels = CHANNELS.filter(({ key }) => (allowed ?? ['whatsapp']).includes(key));
   const { data, isLoading } = useStaffNotificationPreferences(eventType);
   const toggleMutation = useToggleStaffNotificationPreference(eventType);
   const [pendingCell, setPendingCell] = useState<string | null>(null);
@@ -86,6 +87,15 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
           <p>
             This alert is sent over WhatsApp only. It always appears in the in-app notification bell for all
             eligible staff, regardless of these settings.
+          </p>
+        </div>
+      )}
+      {eventType === 'whatsapp.team_requested' && (
+        <div className="flex items-start gap-2 px-3 py-2 rounded-lg bg-muted/40 text-[12px] text-muted-foreground">
+          <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
+          <p>
+            Sent when a customer asks for the team. Staff with the &ldquo;Reply on WhatsApp&rdquo; permission always
+            get it in the in-app notification bell; these settings add other channels.
           </p>
         </div>
       )}
@@ -183,7 +193,7 @@ export function StaffNotificationsMatrix() {
   return (
     <Tabs defaultValue={EVENT_TABS[0].value}>
       {EVENT_TABS.length > 1 && (
-        <TabsList className="mb-4">
+        <TabsList className="mb-4 max-w-full flex-wrap">
           {EVENT_TABS.map((tab) => (
             <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>
           ))}

@@ -28,6 +28,7 @@ export const ROUTES = {
   SHIPPING: '/shipping',
   SHIPPING_SERVICEABILITY: '/shipping/serviceability',
   COMMUNICATIONS: '/communications',
+  COMM_INBOX: '/communications/inbox',
   COMM_TEMPLATES: '/communications/templates',
   REPORTS_SALES: '/reports/sales',
   REPORTS_ORDERS: '/reports/orders',

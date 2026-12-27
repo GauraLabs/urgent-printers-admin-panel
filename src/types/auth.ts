@@ -35,6 +35,8 @@ export type Permission =
   | 'shipping.manage'
   | 'communications.view'
   | 'communications.send'
+  | 'inbox.view'
+  | 'inbox.reply'
   | 'reports.sales'
   | 'reports.orders'
   | 'reports.customers'

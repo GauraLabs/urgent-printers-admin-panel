@@ -1,5 +1,6 @@
 export * from './auth';
 export * from './order';
+export * from './inbox';
 export * from './product';
 export * from './customer';
 export * from './payment';

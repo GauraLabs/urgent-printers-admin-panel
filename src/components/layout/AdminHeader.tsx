@@ -16,7 +16,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   payments: 'Payments', refunds: 'Refunds', anomalies: 'Anomalies', coupons: 'Coupons', content: 'Content',
   banners: 'Banners', testimonials: 'Testimonials', announcements: 'Announcements',
   faqs: 'FAQs', reviews: 'Reviews', shipping: 'Shipping', serviceability: 'Serviceability',
-  communications: 'Communications', templates: 'Templates', reports: 'Reports',
+  communications: 'Communications', inbox: 'Inbox', templates: 'Templates', reports: 'Reports',
   sales: 'Sales', staff: 'Staff', 'activity-log': 'Activity Log', settings: 'Settings',
   general: 'General', operations: 'Operations', notifications: 'Notifications', system: 'System Health',
 };

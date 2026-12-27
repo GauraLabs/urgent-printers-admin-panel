@@ -38,6 +38,8 @@ export function usePermissions() {
     canViewShipping: can('shipping.view'),
     canManageShipping: can('shipping.manage'),
     canSendCommunications: can('communications.send'),
+    canViewInbox: can('inbox.view'),
+    canReplyInbox: can('inbox.reply'),
     canViewSalesReports: can('reports.sales'),
     canManageStaff: can('staff.manage'),
     canViewSettings: can('settings.view'),
