@@ -13,6 +13,9 @@ export const ACTION_LABELS: Record<string, string> = {
   'product.updated':             'Product Updated',
   'content.imported':            'Content Imported',
   'content.rolled_back':         'Content Rolled Back',
+  'inbox.reply':                 'WhatsApp Reply Sent',
+  'inbox.take_over':             'WhatsApp Chat Taken Over',
+  'inbox.close':                 'WhatsApp Chat Closed',
 };
 
 export function actionLabel(action: string): string {

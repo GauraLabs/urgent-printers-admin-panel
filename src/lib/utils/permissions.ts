@@ -28,6 +28,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'staff.view', 'staff.manage',
     'settings.view', 'settings.manage',
     'system.view', 'system.manage',
+    'inbox.view', 'inbox.reply',
   ],
   operations_manager: [
     'orders.view', 'orders.edit', 'orders.cancel', 'orders.refund', 'orders.manage_proofs',
@@ -43,6 +44,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'reports.sales', 'reports.orders', 'reports.customers', 'reports.operations',
     'staff.view',
     'settings.view',
+    'inbox.view', 'inbox.reply',
   ],
   customer_support: [
     'orders.view', 'orders.edit', 'orders.cancel', 'orders.manage_proofs',
@@ -56,6 +58,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'shipping.view',
     'communications.view', 'communications.send',
     'reports.orders', 'reports.customers',
+    'inbox.view', 'inbox.reply',
   ],
   catalogue_manager: [
     'products.view', 'products.create', 'products.edit', 'products.delete',
@@ -63,6 +66,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'content.view', 'content.manage',
     'reviews.view', 'reviews.moderate',
     'orders.view',
+    'inbox.view', 'inbox.reply',
   ],
   finance: [
     'orders.view',
@@ -70,6 +74,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'coupons.view', 'coupons.manage',
     'reports.sales', 'reports.orders', 'reports.customers', 'reports.operations',
     'settings.view',
+    'inbox.view', 'inbox.reply',
   ],
   marketing: [
     'products.view',
@@ -79,6 +84,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'reviews.view',
     'communications.view', 'communications.send',
     'reports.sales', 'reports.customers',
+    'inbox.view', 'inbox.reply',
   ],
 };
 

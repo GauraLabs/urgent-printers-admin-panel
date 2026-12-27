@@ -18,6 +18,10 @@ const ORDER_LINKED_EVENT_TYPES = new Set(['payment.anomaly', 'shipment.problem']
 
 export function resolveHref(notification: AdminNotification): string | null {
   const { event_type } = notification;
+  if (event_type === 'whatsapp.team_requested') {
+    const conversationId = notification.data?.conversation_id;
+    return conversationId == null ? null : `${ROUTES.COMM_INBOX}?conversation=${String(conversationId)}`;
+  }
   if (!event_type.startsWith('order.') && !ORDER_LINKED_EVENT_TYPES.has(event_type)) return null;
   const orderId = notification.data?.order_id;
   if (orderId == null) return null;

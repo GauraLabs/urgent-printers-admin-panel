@@ -27,10 +27,12 @@ import {
   Activity,
   Settings,
   Server,
+  Inbox,
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { usePermissions } from '@/hooks/usePermissions';
+import { useInboxSummary } from '@/features/inbox/hooks/useInbox';
 import type { Permission } from '@/types';
 
 interface NavItem {
@@ -51,6 +53,9 @@ interface NavItem {
    * always linking to `href` (which may 403 for that role). */
   hrefByPermission?: Partial<Record<Permission, string>>;
   matchPrefix?: string;
+  /** Active only on `href` itself, for items that have sibling pages below them. */
+  exact?: boolean;
+  badge?: 'inbox';
 }
 
 interface NavGroup {
@@ -102,7 +107,8 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Communications',
     items: [
-      { label: 'Notifications', href: '/communications', icon: Bell, permission: 'communications.view' },
+      { label: 'Inbox', href: '/communications/inbox', icon: Inbox, permission: 'inbox.view', badge: 'inbox' },
+      { label: 'Notifications', href: '/communications', icon: Bell, permission: 'communications.view', exact: true },
       { label: 'Templates', href: '/communications/templates', icon: FileText, permission: 'communications.view' },
     ],
   },
@@ -137,10 +143,12 @@ interface SidebarNavProps {
 export function SidebarNav({ collapsed, onNavigate }: SidebarNavProps) {
   const pathname = usePathname();
   const { can, isSuperAdmin } = usePermissions();
+  const { data: inbox } = useInboxSummary(can('inbox.view'));
+  const inboxUnread = inbox?.unread_conversations ?? 0;
 
   function isActive(item: NavItem): boolean {
     if (item.matchPrefix) return pathname.startsWith(item.matchPrefix);
-    if (item.href === '/dashboard') return pathname === '/dashboard';
+    if (item.exact || item.href === '/dashboard') return pathname === item.href;
     return pathname.startsWith(item.href);
   }
 
@@ -176,6 +184,7 @@ export function SidebarNav({ collapsed, onNavigate }: SidebarNavProps) {
                 const active = isActive(item);
                 const Icon = item.icon;
                 const href = resolveHref(item);
+                const badgeCount = item.badge === 'inbox' ? inboxUnread : 0;
                 return (
                   <li key={item.href}>
                     <motion.div whileHover={{ x: collapsed ? 0 : 2 }} transition={{ duration: 0.12 }}>
@@ -214,6 +223,19 @@ export function SidebarNav({ collapsed, onNavigate }: SidebarNavProps) {
                         )}
                         <Icon className={cn('flex-shrink-0', collapsed ? 'h-[18px] w-[18px]' : 'h-[15px] w-[15px]')} />
                         {!collapsed && <span className="truncate">{item.label}</span>}
+                        {badgeCount > 0 && (
+                          <span
+                            aria-label={`${badgeCount} unread chats`}
+                            className={cn(
+                              'rounded-full bg-destructive font-bold text-white',
+                              collapsed
+                                ? 'absolute right-1.5 top-1 h-2 w-2'
+                                : 'ml-auto flex h-4 min-w-4 items-center justify-center px-1 text-[10px] leading-none'
+                            )}
+                          >
+                            {!collapsed && (badgeCount > 99 ? '99+' : badgeCount)}
+                          </span>
+                        )}
                       </Link>
                     </motion.div>
                   </li>
