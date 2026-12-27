@@ -7,8 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { getMessageMedia } from '@/lib/api/inbox';
-import { formatFileSize, PREVIEWABLE_MIME_TYPES } from '../utils/inbox';
+import { FILES_NOT_ACCEPTED_CODE, formatFileSize, PREVIEWABLE_MIME_TYPES } from '../utils/inbox';
 import type { InboxMessage, MessageMedia, SignedMedia } from '@/types';
+
+const FILE_KINDS: Record<string, string> = {
+  image: 'a photo',
+  document: 'a document',
+  audio: 'a voice note',
+  video: 'a video',
+};
 
 function canPreview(media: { previewable: boolean; mime_type: string | null }): boolean {
   return media.previewable && media.mime_type !== null && PREVIEWABLE_MIME_TYPES.has(media.mime_type);
@@ -46,6 +53,14 @@ export function MessageAttachment({ message }: { message: InboxMessage }) {
   const [previewBroken, setPreviewBroken] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const media = message.media;
+  if (message.error_code === FILES_NOT_ACCEPTED_CODE) {
+    return (
+      <p className="rounded-lg border border-border bg-background/60 px-2.5 py-2 text-[12px] text-muted-foreground">
+        Customer sent {FILE_KINDS[message.type] ?? 'a file'}. Files aren&apos;t accepted on WhatsApp. Ask them to
+        upload it on their order page or email support@urgentprinters.com.
+      </p>
+    );
+  }
   if (!media) return null;
 
   const name = media.filename ?? 'Attachment';

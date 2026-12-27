@@ -9,6 +9,9 @@ export const PREVIEWABLE_MIME_TYPES: ReadonlySet<string> = new Set([
 
 export const MAX_MESSAGE_LENGTH = 4096;
 
+/** Backend code for a customer file that was not kept because file support is switched off. */
+export const FILES_NOT_ACCEPTED_CODE = 900002;
+
 export function mergeMessages(current: InboxMessage[], incoming: InboxMessage[]): InboxMessage[] {
   const byId = new Map<string, InboxMessage>();
   for (const m of current) byId.set(m.id, m);

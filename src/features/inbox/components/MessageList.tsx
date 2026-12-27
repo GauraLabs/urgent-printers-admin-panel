@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/utils/formatDate';
 import { cn } from '@/lib/utils/cn';
 import { MessageAttachment } from './MessageAttachment';
+import { FILES_NOT_ACCEPTED_CODE } from '../utils/inbox';
 import type { InboxMessage } from '@/types';
 
 const TYPE_LABELS: Record<string, string> = {
@@ -45,7 +46,7 @@ function MessageBubble({ message }: { message: InboxMessage }) {
         {message.body ? (
           <p className="whitespace-pre-wrap break-words text-[13px] text-foreground [overflow-wrap:anywhere]">{message.body}</p>
         ) : (
-          !message.media && <p className="text-[13px] italic text-muted-foreground">{TYPE_LABELS[message.type] ?? 'Message'}</p>
+          !message.media && message.error_code !== FILES_NOT_ACCEPTED_CODE && <p className="text-[13px] italic text-muted-foreground">{TYPE_LABELS[message.type] ?? 'Message'}</p>
         )}
       </div>
       <p className={cn('mt-0.5 text-[10px]', failed ? 'font-medium text-destructive' : 'text-muted-foreground')}>
