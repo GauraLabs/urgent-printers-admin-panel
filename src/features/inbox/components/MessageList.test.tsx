@@ -23,7 +23,7 @@ describe.each([
     const { container } = show(rejected(type, caption));
     expect(
       screen.getByText(
-        `Customer sent ${kind}. Files aren't accepted on WhatsApp. Ask them to upload it on their order page or email support@urgentprinters.com.`,
+        `Customer sent ${kind}. Files aren't accepted on WhatsApp. Ask them to email it to support@urgentprinters.com with their order number.`,
       ),
     ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Preview|Download/ })).toBeNull();

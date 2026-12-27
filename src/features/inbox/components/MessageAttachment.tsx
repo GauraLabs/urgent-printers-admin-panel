@@ -57,7 +57,7 @@ export function MessageAttachment({ message }: { message: InboxMessage }) {
     return (
       <p className="rounded-lg border border-border bg-background/60 px-2.5 py-2 text-[12px] text-muted-foreground">
         Customer sent {FILE_KINDS[message.type] ?? 'a file'}. Files aren&apos;t accepted on WhatsApp. Ask them to
-        upload it on their order page or email support@urgentprinters.com.
+        email it to support@urgentprinters.com with their order number.
       </p>
     );
   }
