@@ -1,25 +1,18 @@
 'use client';
 
-import { ChevronsLeft, ChevronsRight, LogOut } from 'lucide-react';
+import { ChevronsLeft, ChevronsRight, Loader2, LogOut } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
 import { useSidebarStore } from '@/store/sidebarStore';
 import { useAuthStore } from '@/store/authStore';
-import { logoutUser } from '@/lib/api/auth';
-import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
+import { useSignOut } from '@/hooks/useSignOut';
 import { cn } from '@/lib/utils/cn';
 import { SidebarNav } from './SidebarNav';
 import { ROLE_LABELS } from '@/lib/constants/roles';
 
 export function AdminSidebar() {
   const { collapsed, toggle } = useSidebarStore();
-  const { user, logout } = useAuthStore();
-  const router = useRouter();
-
-  async function handleLogout() {
-    try { await logoutUser(); }
-    finally { logout(); router.replace('/login'); toast.success('Signed out'); }
-  }
+  const { user } = useAuthStore();
+  const { isSigningOut, signOut } = useSignOut();
 
   const initials = user?.name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2) ?? 'A';
 
@@ -71,14 +64,18 @@ export function AdminSidebar() {
           )}
           {!collapsed && (
             <button
-              onClick={handleLogout}
-              aria-label="Sign out"
-              className="flex-shrink-0 p-1.5 rounded-md transition-colors"
+              onClick={signOut}
+              disabled={isSigningOut}
+              aria-busy={isSigningOut}
+              aria-label={isSigningOut ? 'Signing out' : 'Sign out'}
+              className="flex-shrink-0 p-1.5 rounded-md transition-colors disabled:cursor-wait"
               style={{ color: 'var(--sidebar-text)' }}
               onMouseEnter={(e) => { e.currentTarget.style.color = '#f87171'; e.currentTarget.style.backgroundColor = 'oklch(0.577 0.245 27 / 0.15)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--sidebar-text)'; e.currentTarget.style.backgroundColor = 'transparent'; }}
             >
-              <LogOut className="h-3.5 w-3.5" />
+              {isSigningOut
+                ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                : <LogOut className="h-3.5 w-3.5" />}
             </button>
           )}
         </div>
