@@ -1,31 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X, LogOut } from 'lucide-react';
+import { Menu, X, Loader2, LogOut } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
-import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
 import { Sheet, SheetContent, SheetClose } from '@/components/ui/sheet';
 import { SidebarNav } from './SidebarNav';
 import { useAuthStore } from '@/store/authStore';
-import { logoutUser } from '@/lib/api/auth';
+import { useSignOut } from '@/hooks/useSignOut';
 import { ROLE_LABELS } from '@/lib/constants/roles';
 
 export function MobileSidebar() {
   const [open, setOpen] = useState(false);
-  const { user, logout } = useAuthStore();
-  const router = useRouter();
-
-  async function handleLogout() {
-    try {
-      await logoutUser();
-    } finally {
-      logout();
-      setOpen(false);
-      router.replace('/login');
-      toast.success('Signed out successfully');
-    }
-  }
+  const { user } = useAuthStore();
+  const { isSigningOut, signOut } = useSignOut(() => setOpen(false));
 
   const initials = user?.name
     .split(' ')
@@ -75,11 +62,16 @@ export function MobileSidebar() {
               </div>
             )}
             <button
-              onClick={handleLogout}
-              title="Sign out"
-              className="flex-shrink-0 p-1.5 rounded-md text-[var(--sidebar-text)] hover:text-red-400 hover:bg-[var(--sidebar-hover)] transition-colors"
+              onClick={signOut}
+              disabled={isSigningOut}
+              aria-busy={isSigningOut}
+              aria-label={isSigningOut ? 'Signing out' : 'Sign out'}
+              title={isSigningOut ? 'Signing out' : 'Sign out'}
+              className="flex-shrink-0 p-1.5 rounded-md text-[var(--sidebar-text)] hover:text-red-400 hover:bg-[var(--sidebar-hover)] transition-colors disabled:cursor-wait"
             >
-              <LogOut className="h-4 w-4" />
+              {isSigningOut
+                ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                : <LogOut className="h-4 w-4" />}
             </button>
           </div>
         </div>
