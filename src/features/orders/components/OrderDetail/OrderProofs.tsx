@@ -75,7 +75,7 @@ export function OrderProofs({ order }: OrderProofsProps) {
                 <li key={item.id} className="p-4 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[var(--text-primary)] truncate">{item.product_name}</p>
+                      <p className="text-sm font-semibold text-[var(--text-primary)] truncate max-sm:whitespace-normal">{item.product_name}</p>
                       {proof ? (
                         <div className="flex items-center gap-2 mt-1">
                           <ProofStatusBadge status={proof.status} />
@@ -91,7 +91,8 @@ export function OrderProofs({ order }: OrderProofsProps) {
                           href={proofUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] text-[var(--primary)] hover:underline"
+                          aria-label={`View proof for ${item.product_name}`}
+                          className="touch-target inline-flex items-center gap-1 text-[11px] text-[var(--primary)] hover:underline"
                         >
                           <ExternalLink className="h-3 w-3" /> View
                         </a>

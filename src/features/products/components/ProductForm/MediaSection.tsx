@@ -374,20 +374,20 @@ export const MediaSection = forwardRef<MediaSectionHandle, MediaSectionProps>(fu
 
               {/* Hover controls (done only) */}
               {item.status === 'done' && (
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center gap-1.5">
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 pointer-coarse:bg-transparent pointer-coarse:items-end pointer-coarse:pb-1 transition-opacity rounded-lg flex items-center justify-center gap-1.5">
                   <button type="button" onClick={() => moveImage(i, 'up')} disabled={i === 0}
                     aria-label={`Move image ${i + 1} up`}
-                    className="p-1 bg-white/20 hover:bg-white/40 rounded disabled:opacity-25 transition-colors">
+                    className="p-1 pointer-coarse:p-1.5 bg-white/20 pointer-coarse:bg-black/60 hover:bg-white/40 rounded disabled:opacity-25 transition-colors">
                     <ArrowUp className="h-3 w-3 text-white" />
                   </button>
                   <button type="button" onClick={() => moveImage(i, 'down')} disabled={i === images.length - 1}
                     aria-label={`Move image ${i + 1} down`}
-                    className="p-1 bg-white/20 hover:bg-white/40 rounded disabled:opacity-25 transition-colors">
+                    className="p-1 pointer-coarse:p-1.5 bg-white/20 pointer-coarse:bg-black/60 hover:bg-white/40 rounded disabled:opacity-25 transition-colors">
                     <ArrowDown className="h-3 w-3 text-white" />
                   </button>
                   <button type="button" onClick={() => removeImage(i)}
                     aria-label={`Remove image ${i + 1}`}
-                    className="p-1 bg-red-500/90 hover:bg-red-600 rounded transition-colors">
+                    className="p-1 pointer-coarse:p-1.5 bg-red-500/90 hover:bg-red-600 rounded transition-colors">
                     <X className="h-3 w-3 text-white" />
                   </button>
                 </div>
@@ -397,7 +397,7 @@ export const MediaSection = forwardRef<MediaSectionHandle, MediaSectionProps>(fu
               {item.status === 'error' && (
                 <button type="button" onClick={() => removeImage(i)}
                   aria-label={`Remove image ${i + 1}`}
-                  className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-destructive rounded-full flex items-center justify-center">
+                  className="touch-hit absolute -top-1.5 -right-1.5 w-5 h-5 bg-destructive rounded-full flex items-center justify-center">
                   <X className="h-3 w-3 text-white" />
                 </button>
               )}
@@ -452,7 +452,7 @@ export const MediaSection = forwardRef<MediaSectionHandle, MediaSectionProps>(fu
             <p className="text-sm text-muted-foreground">
               {imgDrag ? 'Drop images here' : 'Drag & drop or click to upload images'}
             </p>
-            <p className="text-[11px] text-muted-foreground/70 mt-0.5">
+            <p className="text-[11px] text-muted-foreground/70 pointer-coarse:text-muted-foreground mt-0.5">
               {minImages > 0
                 ? `Upload at least ${minImages} photo${minImages === 1 ? '' : 's'} (up to ${maxImages}). JPG, PNG, or WebP. Recommended: under 10MB per image.`
                 : `JPG, PNG, WebP · Recommended: under 10MB per image · Up to ${maxImages - images.length} more · Variants generated automatically`}
@@ -499,7 +499,7 @@ export const MediaSection = forwardRef<MediaSectionHandle, MediaSectionProps>(fu
 
             <button type="button" onClick={removeVideo}
               aria-label="Remove video"
-              className="absolute top-2 right-2 p-1 bg-black/60 hover:bg-red-600 rounded-full transition-colors" title="Remove video">
+              className="touch-hit absolute top-2 right-2 p-1 bg-black/60 hover:bg-red-600 rounded-full transition-colors" title="Remove video">
               <X className="h-3.5 w-3.5 text-white" />
             </button>
 
@@ -519,7 +519,7 @@ export const MediaSection = forwardRef<MediaSectionHandle, MediaSectionProps>(fu
             <p className="text-sm text-muted-foreground">
               {vidDrag ? 'Drop video here' : 'Drag & drop or click to upload video'}
             </p>
-            <p className="text-[11px] text-muted-foreground/70 mt-0.5">
+            <p className="text-[11px] text-muted-foreground/70 pointer-coarse:text-muted-foreground mt-0.5">
               MP4, MOV, WebM · Max {MAX_VIDEO_MB} MB · Thumbnail extracted automatically
             </p>
           </div>

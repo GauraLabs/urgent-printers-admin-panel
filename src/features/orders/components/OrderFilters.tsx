@@ -7,6 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { SearchInput } from '@/components/common/SearchInput';
 import { DateRangePicker } from '@/components/common/DateRangePicker';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,8 @@ import { X } from 'lucide-react';
 import { ORDER_STATUS_LABELS } from '@/lib/constants/orderStatuses';
 import { formatApiDate } from '@/lib/utils/formatDate';
 import type { OrderStatus, DateRange } from '@/types';
+
+const TURNAROUND_LABELS: Record<string, string> = { standard: 'Standard', express: 'Express', rush: 'Rush' };
 
 const STATUSES: OrderStatus[] = [
   'placed', 'confirmed', 'artwork_pending', 'artwork_approved',
@@ -62,8 +65,8 @@ export function OrderFilters({
         onValueChange={(v) => onStatus(v ? (v as OrderStatus) : undefined)}
 
       >
-        <SelectTrigger size="sm" className="w-40">
-          <SelectValue placeholder="All statuses" />
+        <SelectTrigger aria-label="Filter by status" size="sm" className="w-auto min-w-40">
+          <SelectValue>{selectLabel(ORDER_STATUS_LABELS, { placeholder: 'All statuses' })}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="">All statuses</SelectItem>
@@ -79,14 +82,12 @@ export function OrderFilters({
         value={turnaround ?? ''}
         onValueChange={(v) => onTurnaround(v || undefined)}
       >
-        <SelectTrigger size="sm" className="w-36">
-          <SelectValue placeholder="All types" />
+        <SelectTrigger aria-label="Filter by type" size="sm" className="w-36">
+          <SelectValue>{selectLabel(TURNAROUND_LABELS, { placeholder: 'All types' })}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="">All types</SelectItem>
-          <SelectItem value="standard">Standard</SelectItem>
-          <SelectItem value="express">Express</SelectItem>
-          <SelectItem value="rush">Rush</SelectItem>
+          {Object.entries(TURNAROUND_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
         </SelectContent>
       </Select>
 

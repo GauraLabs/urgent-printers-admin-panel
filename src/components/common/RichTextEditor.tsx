@@ -31,7 +31,7 @@ function ToolbarButton({ onClick, active, title, children }: ToolbarButtonProps)
       onMouseDown={(e) => { e.preventDefault(); onClick(); }}
       title={title}
       className={cn(
-        'p-1.5 rounded text-xs transition-colors',
+        'p-1.5 pointer-coarse:min-h-9 pointer-coarse:min-w-9 rounded text-xs transition-colors',
         active
           ? 'bg-primary/15 text-primary'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground'

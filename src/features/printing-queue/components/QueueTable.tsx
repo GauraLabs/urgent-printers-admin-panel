@@ -19,6 +19,7 @@ import {
 import { formatDate } from '@/lib/utils/formatDate';
 import { TurnaroundBadge } from '@/components/common/StatusBadge';
 import { cn } from '@/lib/utils/cn';
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { ROUTES } from '@/lib/constants/routes';
 import type { PrintingQueueItem, QueueStatus } from '@/lib/api/printingQueue';
 
@@ -37,6 +38,7 @@ interface QueueTableProps {
 
 export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
   const router = useRouter();
+  const isNarrow = useIsNarrow();
   const [batchOrders, setBatchOrders] = useState<PrintingQueueItem[]>([]);
   const [batchOpen, setBatchOpen] = useState(false);
   const [reuploadItem, setReuploadItem] = useState<PrintingQueueItem | null>(null);
@@ -76,15 +78,64 @@ export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
     } catch { toast.error('Failed to request reupload'); }
   }
 
+  function renderActions(item: PrintingQueueItem) {
+    return (
+      <div className={cn('flex items-center gap-1.5', isNarrow ? 'mt-2 flex-wrap' : 'justify-end')}>
+        {item.status === 'artwork_pending' && (
+          <>
+            <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleApprove(item)} disabled={approveArtwork.isPending}>
+              <CheckCircle className="h-3.5 w-3.5" /> Approve
+            </Button>
+            <Button size="sm" variant="outline" className="h-7 text-xs px-2.5 border-[var(--warning-border)] text-[var(--warning)]" onClick={() => setReuploadItem(item)}>
+              <AlertCircle className="h-3.5 w-3.5" /> Reupload
+            </Button>
+            {item.artwork_file_url && (
+              <a href={item.artwork_file_url} target="_blank" rel="noopener noreferrer" className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors" title="View artwork" aria-label={`View artwork for ${item.order_number}`}>
+                <FileImage className="h-4 w-4" />
+              </a>
+            )}
+          </>
+        )}
+        {item.status === 'artwork_approved' && (
+          <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleStartPrinting(item)} disabled={startPrinting.isPending}>
+            <RefreshCw className="h-3.5 w-3.5" /> Start Printing
+          </Button>
+        )}
+        {item.status === 'printing' && (
+          <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleMarkReady(item)} disabled={markReady.isPending}>
+            <CheckCircle className="h-3.5 w-3.5" /> Mark Complete
+          </Button>
+        )}
+        {item.status === 'ready_to_dispatch' && (
+          <Button size="sm" className="h-7 text-xs px-2.5 bg-[var(--success)] hover:bg-green-600 text-white"
+            onClick={() => router.push(ROUTES.PRINTING_QUEUE_DISPATCH(item.order_id))}>
+            <Truck className="h-3.5 w-3.5" /> Create Shipment
+          </Button>
+        )}
+      </div>
+    );
+  }
+
   const columns: ColumnDef<PrintingQueueItem, unknown>[] = [
     {
       id: 'order_number',
       accessorKey: 'order_number',
       header: 'Order',
       cell: ({ row }) => (
-        <Link href={ROUTES.ORDER_DETAIL(row.original.order_id)} className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline">
-          {row.original.order_number}
-        </Link>
+        <div>
+          <Link href={ROUTES.ORDER_DETAIL(row.original.order_id)} className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline">
+            {row.original.order_number}
+          </Link>
+          {isNarrow && (
+            <div className="w-[58vw] whitespace-normal">
+              <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+                <p className="truncate">{row.original.customer_name}</p>
+                <p className="truncate">{row.original.quantity.toLocaleString()} × {row.original.product_name}</p>
+              </div>
+              {renderActions(row.original)}
+            </div>
+          )}
+        </div>
       ),
     },
     {
@@ -133,51 +184,17 @@ export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
       id: 'actions',
       header: '',
       size: 200,
-      cell: ({ row }) => {
-        const item = row.original;
-        return (
-          <div className="flex items-center gap-1.5 justify-end">
-            {item.status === 'artwork_pending' && (
-              <>
-                <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleApprove(item)} disabled={approveArtwork.isPending}>
-                  <CheckCircle className="h-3.5 w-3.5" /> Approve
-                </Button>
-                <Button size="sm" variant="outline" className="h-7 text-xs px-2.5 border-[var(--warning-border)] text-[var(--warning)]" onClick={() => setReuploadItem(item)}>
-                  <AlertCircle className="h-3.5 w-3.5" /> Reupload
-                </Button>
-                {item.artwork_file_url && (
-                  <a href={item.artwork_file_url} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors" title="View artwork">
-                    <FileImage className="h-4 w-4" />
-                  </a>
-                )}
-              </>
-            )}
-            {item.status === 'artwork_approved' && (
-              <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleStartPrinting(item)} disabled={startPrinting.isPending}>
-                <RefreshCw className="h-3.5 w-3.5" /> Start Printing
-              </Button>
-            )}
-            {item.status === 'printing' && (
-              <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleMarkReady(item)} disabled={markReady.isPending}>
-                <CheckCircle className="h-3.5 w-3.5" /> Mark Complete
-              </Button>
-            )}
-            {item.status === 'ready_to_dispatch' && (
-              <Button size="sm" className="h-7 text-xs px-2.5 bg-[var(--success)] hover:bg-green-600 text-white"
-                onClick={() => router.push(ROUTES.PRINTING_QUEUE_DISPATCH(item.order_id))}>
-                <Truck className="h-3.5 w-3.5" /> Create Shipment
-              </Button>
-            )}
-          </div>
-        );
-      },
+      cell: ({ row }) => renderActions(row.original),
     },
   ];
+
+  // On a phone the actions sit under the order, so they are never off-screen.
+  const visibleColumns = isNarrow ? columns.filter((c) => c.id !== 'actions') : columns;
 
   return (
     <>
       <DataTable
-        columns={columns}
+        columns={visibleColumns}
         data={items}
         isLoading={isLoading}
         enableRowSelection

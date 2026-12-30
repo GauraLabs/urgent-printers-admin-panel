@@ -41,8 +41,8 @@ function FaqFormInline({ faq, onSave, onCancel, isLoading }: {
 
   return (
     <form onSubmit={handleSubmit(onSave)} className="space-y-3 p-4 bg-[var(--surface-secondary)] rounded-xl border border-[var(--border)]">
-      <div className="grid grid-cols-4 gap-3">
-        <div className="col-span-3">
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div className="sm:col-span-3">
           <label className={cls.label}>Question *</label>
           <input {...register('question')} className={cls.input} placeholder="What file formats do you accept?" />
           {errors.question && <p className={cls.err}>{errors.question.message}</p>}
@@ -133,20 +133,22 @@ export function FaqsManager() {
                 <FaqFormInline key={faq.id} faq={faq} onSave={handleSave} onCancel={() => setEditing(null)} isLoading={update.isPending} />
               ) : (
                 <div key={faq.id} className="bg-[var(--surface)] border border-[var(--border)] rounded-xl overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-3">
+                  <div className="flex items-center gap-2 px-4 py-3 max-sm:px-2">
                     {canManageContent && (
                       <div className="flex flex-col gap-0.5 flex-shrink-0">
                         <button
+                          aria-label={`Move up: ${faq.question}`}
                           onClick={() => move(faq.id, 'up')}
                           disabled={allIds.indexOf(faq.id) === 0}
-                          className="p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                          className="touch-target p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors disabled:opacity-30 disabled:pointer-events-none"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
                         <button
+                          aria-label={`Move down: ${faq.question}`}
                           onClick={() => move(faq.id, 'down')}
                           disabled={allIds.indexOf(faq.id) === allIds.length - 1}
-                          className="p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                          className="touch-target p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors disabled:opacity-30 disabled:pointer-events-none"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -154,7 +156,7 @@ export function FaqsManager() {
                     )}
                     <button
                       onClick={() => setExpanded(expanded === faq.id ? null : faq.id)}
-                      className="flex items-center gap-2 flex-1 text-left"
+                      className="flex min-w-0 items-center gap-2 flex-1 text-left pointer-coarse:min-h-10"
                     >
                       {expanded === faq.id
                         ? <ChevronDown className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
@@ -167,11 +169,13 @@ export function FaqsManager() {
                       </span>
                     )}
                     {canManageContent && (
-                      <div className="flex gap-1 flex-shrink-0">
-                        <button onClick={() => setEditing(faq)} className="p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
+                      <div className="flex gap-1 flex-shrink-0 max-sm:flex-col">
+                        <button aria-label={`Edit: ${faq.question}`}
+                          onClick={() => setEditing(faq)} className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
-                        <button onClick={() => setDeleteTarget(faq)} className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors">
+                        <button aria-label={`Delete: ${faq.question}`}
+                          onClick={() => setDeleteTarget(faq)} className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors">
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       </div>

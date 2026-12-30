@@ -45,11 +45,13 @@ export function SearchInput({
       />
       {localValue && (
         <button
+          type="button"
+          aria-label="Clear search"
           onClick={() => {
             setLocalValue('');
             onChange('');
           }}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          className="touch-hit absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         >
           <X className="h-4 w-4" />
         </button>

@@ -45,7 +45,7 @@ export function RevenueChart() {
 
   return (
     <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-[var(--text-primary)]">Revenue</h3>
           <p className="text-xs text-[var(--text-muted)]">Daily revenue over selected period</p>
@@ -56,7 +56,7 @@ export function RevenueChart() {
               key={p.value}
               onClick={() => setPeriod(p.value)}
               className={cn(
-                'px-2.5 py-1 text-xs font-medium rounded-md transition-colors',
+                'px-2.5 py-1 pointer-coarse:min-h-10 pointer-coarse:min-w-10 whitespace-nowrap text-xs font-medium rounded-md transition-colors',
                 period === p.value
                   ? 'bg-[var(--surface)] text-[var(--text-primary)] shadow-sm'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'

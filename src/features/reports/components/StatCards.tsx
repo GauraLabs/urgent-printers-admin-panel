@@ -13,10 +13,10 @@ function StatCard({ label, value, change, sub }: StatCardData) {
   const hasChange = change !== undefined;
   const positive = hasChange && change >= 0;
   return (
-    <div className="bg-card border border-border rounded-xl p-4">
+    <div className="bg-card border border-border rounded-xl p-4 max-sm:p-3 min-w-0">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2">{label}</p>
-      <p className="text-2xl font-bold text-foreground tabular-nums leading-none">{value}</p>
-      <div className="mt-2 flex items-center gap-1.5">
+      <p className="text-2xl font-bold text-foreground tabular-nums leading-none max-sm:text-[17px] max-sm:break-normal">{value}</p>
+      <div className="mt-2 flex items-center gap-1.5 max-sm:flex-wrap max-sm:[&>span]:whitespace-nowrap">
         {hasChange && (
           <span className={cn('inline-flex items-center gap-0.5 text-[12px] font-semibold', positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400')}>
             {positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}

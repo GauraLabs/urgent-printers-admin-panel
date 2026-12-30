@@ -25,12 +25,12 @@ export function SettingsSection({ title, description, children }: { title: strin
 
 export function FieldRow({ label, description, children }: { label: string; description?: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-6">
-      <div className="flex-shrink-0 w-56">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+      <div className="sm:flex-shrink-0 sm:w-56">
         <p className="text-[13px] font-medium text-foreground">{label}</p>
         {description && <p className="text-[11px] text-muted-foreground mt-0.5">{description}</p>}
       </div>
-      <div className="flex-1 min-w-0">{children}</div>
+      <div className="min-w-0 sm:flex-1">{children}</div>
     </div>
   );
 }

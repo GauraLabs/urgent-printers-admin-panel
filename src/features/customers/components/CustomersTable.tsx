@@ -11,6 +11,7 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
@@ -22,6 +23,8 @@ import { formatDate, formatTimeAgo } from '@/lib/utils/formatDate';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants/routes';
 import type { Customer, CustomerStatus } from '@/types';
+
+const STATUS_FILTER_LABELS: Record<string, string> = { active: 'Active', inactive: 'Inactive', banned: 'Banned' };
 
 export function CustomersTable() {
   const { query, filters, setPage, setSearch, setStatus, clearFilters } = useCustomers();
@@ -52,14 +55,14 @@ export function CustomersTable() {
         const c = row.original;
         const initials = c.name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
         return (
-          <div className="flex items-center gap-3 min-w-[180px]">
+          <div className="flex items-center gap-3 max-md:max-w-[46vw] md:min-w-[180px]">
             <div className="w-8 h-8 rounded-full bg-[var(--sidebar-active-bg)] flex items-center justify-center text-xs font-semibold text-[var(--sidebar-active-text)] flex-shrink-0">
               {initials}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <Link href={ROUTES.CUSTOMER_DETAIL(c.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline block truncate">
-                  {c.name}
+                  {c.name.trim() || 'No name'}
                 </Link>
                 {c.whatsapp_opt_in && (
                   <span title="Opted in to WhatsApp updates" aria-label="Opted in to WhatsApp updates" className="flex-shrink-0">
@@ -136,7 +139,7 @@ export function CustomersTable() {
         const c = row.original;
         return (
           <DropdownMenu>
-            <DropdownMenuTrigger className="p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors">
+            <DropdownMenuTrigger aria-label={`Actions for ${row.original.name}`} className="touch-target p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors">
               <MoreHorizontal className="h-4 w-4 text-[var(--text-muted)]" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -182,12 +185,10 @@ export function CustomersTable() {
           <div className="flex flex-wrap items-center gap-2">
             <SearchInput placeholder="Search name, email…" onChange={setSearch} className="w-56" />
             <Select value={filters.status ?? ''} onValueChange={(v) => setStatus(v ? v as CustomerStatus : undefined)}>
-              <SelectTrigger size="sm" className="w-36"><SelectValue placeholder="All statuses" /></SelectTrigger>
+              <SelectTrigger aria-label="Filter by status" size="sm" className="w-36"><SelectValue>{selectLabel(STATUS_FILTER_LABELS, { placeholder: 'All statuses' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All statuses</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="inactive">Inactive</SelectItem>
-                <SelectItem value="banned">Banned</SelectItem>
+                {Object.entries(STATUS_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
             {hasFilters && (

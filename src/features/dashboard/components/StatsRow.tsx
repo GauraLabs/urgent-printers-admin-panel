@@ -23,19 +23,19 @@ function StatCard({ label, value, changePct, sparkline, sparkColor = '#3b82f6', 
   const sparkData = sparkline?.map((v, i) => ({ i, v }));
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 max-sm:p-3 flex max-sm:min-w-0 flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <div>
+        <div className="max-sm:min-w-0">
           <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide">{label}</p>
-          <p className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">{value}</p>
+          <p className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums max-sm:break-normal max-sm:text-lg max-[379px]:text-base">{value}</p>
           {note && <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">{note}</p>}
         </div>
-        <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0', iconBg)}>
+        <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 max-sm:hidden', iconBg)}>
           {icon}
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex max-sm:flex-wrap items-center justify-between gap-2">
         {changePct !== undefined ? (
           <span className={cn('inline-flex items-center gap-0.5 text-xs font-medium', positive ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
             {positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}

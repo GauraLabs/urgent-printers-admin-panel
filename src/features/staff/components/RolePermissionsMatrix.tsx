@@ -38,7 +38,7 @@ export function RolePermissionsMatrix() {
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
+    <div className="scroll-hint overflow-x-auto rounded-xl border border-border">
       <table className="w-full text-[12px]">
         <thead>
           <tr className="bg-muted/50 border-b border-border">

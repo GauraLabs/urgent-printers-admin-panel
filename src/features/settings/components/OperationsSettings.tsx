@@ -31,27 +31,27 @@ export function OperationsSettings() {
           <SettingsSection title="Turnaround" description="Default turnaround is used when a product has no turnaround configured. Capacity values below are saved planning targets; they do not reject orders automatically.">
             <FieldRow label="Default Turnaround" description="Standard delivery days.">
               <div className="flex items-center gap-2">
-                <input {...register('default_turnaround_days', { valueAsNumber: true })} type="number" min={1} className={`${fieldCls} w-24`} />
+                <input {...register('default_turnaround_days', { valueAsNumber: true })} aria-label="Default turnaround (days)" type="number" min={1} className={`${fieldCls} w-24`} />
                 <span className="text-[13px] text-muted-foreground">days</span>
               </div>
             </FieldRow>
             <FieldRow label="Max Rush Orders / Day" description="Saved daily planning target.">
-              <input {...register('max_rush_orders_per_day', { valueAsNumber: true })} type="number" min={0} className={`${fieldCls} w-24`} />
+              <input {...register('max_rush_orders_per_day', { valueAsNumber: true })} aria-label="Max rush orders per day" type="number" min={0} className={`${fieldCls} w-24`} />
             </FieldRow>
             <FieldRow label="Printing Capacity / Day" description="Saved daily planning target.">
-              <input {...register('printing_capacity_per_day', { valueAsNumber: true })} type="number" min={1} className={`${fieldCls} w-24`} />
+              <input {...register('printing_capacity_per_day', { valueAsNumber: true })} aria-label="Printing capacity per day" type="number" min={1} className={`${fieldCls} w-24`} />
             </FieldRow>
           </SettingsSection>
 
           <SettingsSection title="Artwork" description="Artwork approval rules.">
             <FieldRow label="Approval Timeout" description="Saved review target; automatic escalation is not enabled.">
               <div className="flex items-center gap-2">
-                <input {...register('artwork_approval_timeout_hours', { valueAsNumber: true })} type="number" min={1} className={`${fieldCls} w-24`} />
+                <input {...register('artwork_approval_timeout_hours', { valueAsNumber: true })} aria-label="Approval timeout (hours)" type="number" min={1} className={`${fieldCls} w-24`} />
                 <span className="text-[13px] text-muted-foreground">hours</span>
               </div>
             </FieldRow>
             <FieldRow label="Auto-approve Reorders" description="Not available yet. Reorders continue through artwork review.">
-              <Switch disabled checked={watch('auto_approve_reorders') ?? false} onCheckedChange={(v) => setValue('auto_approve_reorders', v, { shouldDirty: true })} size="sm" />
+              <Switch aria-label="Auto-approve reorders" disabled checked={watch('auto_approve_reorders') ?? false} onCheckedChange={(v) => setValue('auto_approve_reorders', v, { shouldDirty: true })} size="sm" />
             </FieldRow>
           </SettingsSection>
 

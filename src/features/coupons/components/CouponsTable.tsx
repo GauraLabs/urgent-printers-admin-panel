@@ -142,7 +142,7 @@ export function CouponsTable() {
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label={`Actions for ${c.code}`}
-              className="p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
+              className="touch-target p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
             >
               <MoreHorizontal className="h-4 w-4 text-[var(--text-muted)]" />
             </DropdownMenuTrigger>

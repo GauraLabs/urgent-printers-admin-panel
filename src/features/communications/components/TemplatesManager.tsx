@@ -100,7 +100,8 @@ export function TemplatesManager() {
               </div>
               <button
                 onClick={() => setEditing(editing === tmpl.id ? null : tmpl.id)}
-                className="p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0"
+                aria-label="Edit template"
+                className="touch-target p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0"
               >
                 <Pencil className="h-4 w-4" />
               </button>

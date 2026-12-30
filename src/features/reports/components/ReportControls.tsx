@@ -27,7 +27,7 @@ export function ReportControls({ period, onPeriod, custom, onCustom, exportFilen
             key={p}
             onClick={() => { onPeriod(p); onCustom(undefined); }}
             className={cn(
-              'px-3 py-1.5 rounded-md text-[13px] font-medium transition-all duration-150 whitespace-nowrap',
+              'px-3 py-1.5 pointer-coarse:min-h-10 rounded-md text-[13px] font-medium transition-all duration-150 whitespace-nowrap',
               !custom && period === p
                 ? 'bg-background text-foreground shadow-sm dark:bg-card'
                 : 'text-muted-foreground hover:text-foreground'

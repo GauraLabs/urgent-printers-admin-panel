@@ -11,6 +11,7 @@ import { Switch } from '@/components/ui/switch';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { cn } from '@/lib/utils/cn';
 import { useSaveCoupon } from '../hooks/useCoupons';
 import { couponSchema, getPercentTypoWarning, type CouponFormValues } from './couponSchema';
@@ -18,6 +19,8 @@ import { ScopePicker } from './ScopePicker';
 import { describeApiError } from '@/lib/api/validationErrors';
 import { ROUTES } from '@/lib/constants/routes';
 import type { Coupon, CouponTrigger } from '@/types';
+
+const DISCOUNT_TYPE_LABELS: Record<string, string> = { percentage: 'Percentage (%)', fixed: 'Fixed Amount (₹)' };
 
 // Empty optional number inputs → undefined (not NaN) so the schema above accepts them
 const optNum = (v: string) => v === '' ? undefined : Number(v);
@@ -128,7 +131,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl space-y-5">
       {/* Code + description */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor={fid('code')} className={labelCls}>Coupon Code *</label>
           <input id={fid('code')} {...register('code')} className={`${inputCls} font-mono uppercase tracking-wider`} placeholder="SAVE10" />
@@ -143,14 +146,13 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
       {/* Discount */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <p className="text-xs font-semibold text-[var(--text-primary)]">Discount</p>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label id={fid('discount_type-label')} className={labelCls}>Type *</label>
             <Select value={discountType} onValueChange={(v) => setValue('discount_type', (v ?? 'percentage') as 'percentage' | 'fixed', { shouldValidate: true })}>
-              <SelectTrigger className="w-full" aria-labelledby={fid('discount_type-label')}><SelectValue /></SelectTrigger>
+              <SelectTrigger className="w-full" aria-labelledby={fid('discount_type-label')}><SelectValue>{selectLabel(DISCOUNT_TYPE_LABELS)}</SelectValue></SelectTrigger>
               <SelectContent>
-                <SelectItem value="percentage">Percentage (%)</SelectItem>
-                <SelectItem value="fixed">Fixed Amount (₹)</SelectItem>
+                {Object.entries(DISCOUNT_TYPE_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
@@ -173,7 +175,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
       {/* Conditions */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <p className="text-xs font-semibold text-[var(--text-primary)]">Conditions & Limits</p>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={fid('min_order_amount')} className={labelCls}>Minimum Order (₹)</label>
             <input id={fid('min_order_amount')} {...register('min_order_amount', { setValueAs: optNum })} type="number" className={inputCls} placeholder="e.g. 500" />
@@ -222,7 +224,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
       {/* Validity */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <p className="text-xs font-semibold text-[var(--text-primary)]">Validity Period</p>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={fid('valid_from')} className={labelCls}>Valid From *</label>
             <input id={fid('valid_from')} {...register('valid_from')} type="date" className={inputCls} />

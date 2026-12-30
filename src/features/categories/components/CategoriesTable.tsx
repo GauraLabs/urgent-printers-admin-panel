@@ -72,10 +72,10 @@ export function CategoriesTable() {
       size: 80,
       cell: ({ row }) => (
         <div className="flex items-center gap-1">
-          <button aria-label={`Move ${row.original.name} up`} onClick={() => move(row.original.id, 'up')} className="p-1 rounded hover:bg-[var(--surface-secondary)] text-[var(--text-muted)] transition-colors">
+          <button aria-label={`Move ${row.original.name} up`} onClick={() => move(row.original.id, 'up')} className="touch-target p-1 rounded hover:bg-[var(--surface-secondary)] text-[var(--text-muted)] transition-colors">
             <ArrowUp className="h-3.5 w-3.5" />
           </button>
-          <button aria-label={`Move ${row.original.name} down`} onClick={() => move(row.original.id, 'down')} className="p-1 rounded hover:bg-[var(--surface-secondary)] text-[var(--text-muted)] transition-colors">
+          <button aria-label={`Move ${row.original.name} down`} onClick={() => move(row.original.id, 'down')} className="touch-target p-1 rounded hover:bg-[var(--surface-secondary)] text-[var(--text-muted)] transition-colors">
             <ArrowDown className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -89,14 +89,14 @@ export function CategoriesTable() {
         const c = row.original;
         const thumbUrl = c.images?.[0]?.thumb;
         return (
-          <div className="flex items-center gap-3 min-w-[180px]" style={{ paddingLeft: c.depth * 24 }} data-depth={c.depth}>
+          <div className="flex items-center gap-3 min-w-[180px] max-md:max-w-[52vw]" style={{ paddingLeft: c.depth * 24 }} data-depth={c.depth}>
             {c.hasChildren ? (
               <button
                 type="button"
                 onClick={() => toggle(c.id)}
                 aria-label={`${collapsed.has(c.id) ? 'Expand' : 'Collapse'} ${c.name}`}
                 aria-expanded={!collapsed.has(c.id)}
-                className="p-0.5 -mr-1.5 rounded hover:bg-[var(--surface-secondary)] text-[var(--text-muted)]"
+                className="touch-hit p-0.5 -mr-1.5 rounded hover:bg-[var(--surface-secondary)] text-[var(--text-muted)]"
               >
                 {collapsed.has(c.id) ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
               </button>
@@ -155,7 +155,7 @@ export function CategoriesTable() {
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label={`Actions for ${row.original.name}`}
-            className="p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
+            className="touch-target p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
           >
             <MoreHorizontal className="h-4 w-4 text-[var(--text-muted)]" />
           </DropdownMenuTrigger>

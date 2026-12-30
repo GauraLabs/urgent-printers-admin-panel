@@ -22,7 +22,8 @@ export function ServiceabilityChecker() {
             value={pincode}
             onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
             placeholder="6-digit pincode"
-            className="flex-1 px-3 py-2 text-sm bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40"
+            aria-label="Pincode"
+            className="min-w-0 flex-1 px-3 py-2 text-sm bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40"
           />
           <Button onClick={() => setQuery(pincode)} disabled={pincode.length !== 6 || isLoading}>
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}

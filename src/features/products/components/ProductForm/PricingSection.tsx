@@ -95,7 +95,7 @@ export function PricingSection({ form }: Props) {
           {value == null ? (
             <span data-testid={`${name}-auto`} className="rounded bg-[var(--surface-hover)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">Auto</span>
           ) : (
-            <button type="button" onClick={() => resetLimit(name)} className="text-[10px] text-[var(--text-muted)] underline hover:text-[var(--text-primary)]">
+            <button type="button" onClick={() => resetLimit(name)} className="touch-hit text-[10px] text-[var(--text-muted)] underline hover:text-[var(--text-primary)]">
               Reset to auto
             </button>
           )}
@@ -182,7 +182,7 @@ export function PricingSection({ form }: Props) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-xs">
+        <table className="stack-table w-full text-xs">
           <thead>
             <tr className="border-b border-[var(--border)]">
               <th className={thCls}>Quantity from</th>
@@ -200,7 +200,7 @@ export function PricingSection({ form }: Props) {
               const example = exampleText(tiers[i]?.quantity ?? NaN, price, tiers[i]?.mrp_per_unit, unitLabel);
               return (
                 <tr key={field.id}>
-                  <td className="py-2 pr-3 align-top">
+                  <td data-label="Quantity from" className="py-2 pr-3 align-top">
                     <input
                       {...register(`pricing_tiers.${i}.quantity`, { valueAsNumber: true, onBlur: sortRows })}
                       type="number"
@@ -214,7 +214,7 @@ export function PricingSection({ form }: Props) {
                       <p className={errorCls}>{errors.pricing_tiers[i]?.quantity?.message}</p>
                     )}
                   </td>
-                  <td className="py-2 pr-3 align-top">
+                  <td data-label="Price per piece (₹)" className="py-2 pr-3 align-top">
                     <input
                       {...register(`pricing_tiers.${i}.price_per_unit`, { valueAsNumber: true })}
                       type="number"
@@ -235,7 +235,7 @@ export function PricingSection({ form }: Props) {
                       <p key={w.index} role="status" data-testid="tier-typo-warning" className="mt-1 max-w-[11rem] text-[11px] text-[var(--warning)]">{w.message}</p>
                     ))}
                   </td>
-                  <td className="py-2 pr-3 align-top">
+                  <td data-label="MRP per piece (₹, optional)" className="py-2 pr-3 align-top">
                     <input
                       {...register(`pricing_tiers.${i}.mrp_per_unit`, { setValueAs: toNullableNumber })}
                       type="number"
@@ -248,7 +248,7 @@ export function PricingSection({ form }: Props) {
                       <p className={errorCls}>{errors.pricing_tiers[i]?.mrp_per_unit?.message}</p>
                     )}
                   </td>
-                  <td className="py-2 pr-3 align-top">
+                  <td data-label="Discount" className="py-2 pr-3 align-top">
                     <div className="space-y-1.5">
                       <div className="py-1.5 min-h-[28px]">
                         <DiscountPreview mrp={tiers[i]?.mrp_per_unit} price={price} />
@@ -267,18 +267,18 @@ export function PricingSection({ form }: Props) {
                       )}
                     </div>
                   </td>
-                  <td className="py-2 pr-3 align-top">
+                  <td data-label="Example" className="py-2 pr-3 align-top">
                     <span data-testid="tier-example" className="block py-1.5 text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                       {example ?? '—'}
                     </span>
                   </td>
-                  <td className="py-2 pr-3 align-top">
+                  <td data-label="Best value" className="py-2 pr-3 align-top">
                     <button
                       type="button"
                       onClick={() => {
                         fields.forEach((_, j) => setValue(`pricing_tiers.${j}.is_best_value`, j === i));
                       }}
-                      className={`mt-1.5 ${tiers[i]?.is_best_value ? 'text-yellow-500' : 'text-[var(--text-muted)] hover:text-yellow-400'}`}
+                      className={`touch-target mt-1.5 ${tiers[i]?.is_best_value ? 'text-yellow-500' : 'text-[var(--text-muted)] hover:text-yellow-400'}`}
                       title="Mark as best value"
                       aria-label={`Mark pricing tier ${i + 1} as best value`}
                     >
@@ -289,7 +289,7 @@ export function PricingSection({ form }: Props) {
                     <button
                       type="button"
                       onClick={() => remove(i)}
-                      className="mt-1.5 text-[var(--text-muted)] hover:text-[var(--danger)]"
+                      className="touch-target mt-1.5 text-[var(--text-muted)] hover:text-[var(--danger)]"
                       aria-label={`Remove pricing tier ${i + 1}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />

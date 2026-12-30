@@ -1,6 +1,7 @@
 'use client';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { useCategories } from '@/features/categories/hooks/useCategories';
 import { categoryOptions } from '@/features/categories/utils/categoryTree';
 import { cn } from '@/lib/utils/cn';
@@ -62,7 +63,7 @@ export function NavLinkTargetPicker({ categoryId, customUrl, onChange, error, di
           onValueChange={(v) => onChange({ category_id: (v ?? '') || null, custom_url: null })}
           disabled={disabled}
         >
-          <SelectTrigger className="w-full" aria-label="Target category"><SelectValue placeholder="Select a category" /></SelectTrigger>
+          <SelectTrigger className="w-full" aria-label="Target category"><SelectValue>{selectLabel(Object.fromEntries(categoryOptions(categories ?? []).map((c) => [c.id, c.label])), { placeholder: 'Select a category', missing: categories ? 'Unknown category' : 'Loading…' })}</SelectValue></SelectTrigger>
           <SelectContent>
             {categoryOptions(categories ?? []).map((c) => (
               <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>

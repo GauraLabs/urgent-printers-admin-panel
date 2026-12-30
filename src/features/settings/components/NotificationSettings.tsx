@@ -21,12 +21,12 @@ function ToggleRow({ label, description, disabled, emailKey, smsKey, watch, setV
     <FieldRow label={label} description={description}>
       <div className="flex items-center gap-6">
         <label className="flex items-center gap-2 cursor-pointer">
-          <Switch disabled={disabled} checked={watch(emailKey)} onCheckedChange={(v) => setValue(emailKey, v, { shouldDirty: true })} size="sm" />
+          <Switch aria-label={`${label}: email`} disabled={disabled} checked={watch(emailKey)} onCheckedChange={(v) => setValue(emailKey, v, { shouldDirty: true })} size="sm" />
           <span className="text-[13px] text-muted-foreground">Email</span>
         </label>
         {smsKey && (
           <label className="flex items-center gap-2 cursor-pointer">
-            <Switch checked={watch(smsKey)} onCheckedChange={(v) => setValue(smsKey, v, { shouldDirty: true })} size="sm" />
+            <Switch aria-label={`${label}: SMS`} checked={watch(smsKey)} onCheckedChange={(v) => setValue(smsKey, v, { shouldDirty: true })} size="sm" />
             <span className="text-[13px] text-muted-foreground">SMS</span>
           </label>
         )}

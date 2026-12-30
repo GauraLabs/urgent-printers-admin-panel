@@ -146,8 +146,8 @@ export function DataTable<TData, TValue>({
     <div className="space-y-3">
       {/* Toolbar */}
       {(toolbar || true) && (
-        <div className="flex items-center gap-2">
-          <div className="flex-1">{toolbar}</div>
+        <div data-slot="toolbar" className="flex items-center gap-2">
+          <div className="flex-1 min-w-0">{toolbar}</div>
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label="Columns"
@@ -178,7 +178,7 @@ export function DataTable<TData, TValue>({
 
       {/* Bulk actions bar */}
       {hasSelection && bulkActions && (
-        <div className="flex items-center gap-3 px-4 py-2 bg-accent/50 border border-border rounded-lg text-sm">
+        <div className="flex flex-wrap items-center gap-3 px-4 py-2 bg-accent/50 border border-border rounded-lg text-sm">
           <span className="text-primary font-semibold text-xs">{selectedRows.length} selected</span>
           {bulkActions(selectedRows, () => setRowSelection({}))}
         </div>
@@ -194,11 +194,14 @@ export function DataTable<TData, TValue>({
                   <TableHead
                     key={header.id}
                     style={{ width: header.getSize() !== 150 ? header.getSize() : undefined }}
-                    className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground py-3 px-4"
+                    className={cn(
+                      'text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground py-3 px-4',
+                      header.column.id === 'actions' && header.column.getIsLastColumn() && 'max-md:sticky max-md:right-0 max-md:bg-muted max-md:px-2'
+                    )}
                   >
                     {header.isPlaceholder ? null : header.column.getCanSort() ? (
                       <button
-                        className="flex items-center gap-1 hover:text-foreground transition-colors"
+                        className="flex items-center gap-1 pointer-coarse:min-h-10 hover:text-foreground transition-colors"
                         onClick={() => header.column.toggleSorting()}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -232,7 +235,9 @@ export function DataTable<TData, TValue>({
             ) : table.getRowModel().rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={allColumns.length} className="h-48">
-                  <EmptyState message={emptyMessage} action={emptyAction} />
+                  <div className="max-md:sticky max-md:left-0 max-md:w-[calc(100vw-4.5rem)] max-md:whitespace-normal">
+                    <EmptyState message={emptyMessage} action={emptyAction} />
+                  </div>
                 </TableCell>
               </TableRow>
             ) : (
@@ -243,7 +248,13 @@ export function DataTable<TData, TValue>({
                   className="border-border/60 hover:bg-muted/30 transition-colors duration-100"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="py-3 px-4 text-[13px] text-foreground">
+                    <TableCell
+                      key={cell.id}
+                      className={cn(
+                        'py-3 px-4 text-[13px] text-foreground',
+                        cell.column.id === 'actions' && cell.column.getIsLastColumn() && 'max-md:sticky max-md:right-0 max-md:bg-card max-md:px-2 max-md:border-l max-md:border-border/60'
+                      )}
+                    >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -256,7 +267,7 @@ export function DataTable<TData, TValue>({
 
       {/* Pagination */}
       {totalPages && totalPages > 1 && (
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <div>
             Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total!)} of {total} results
           </div>
@@ -281,7 +292,7 @@ export function DataTable<TData, TValue>({
                   variant={p === page ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => onPageChange?.(p)}
-                  className="w-8 p-0"
+                  className={cn('w-8 pointer-coarse:w-10 p-0', p !== page && 'max-sm:hidden')}
                 >
                   {p}
                 </Button>

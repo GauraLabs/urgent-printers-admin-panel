@@ -44,7 +44,7 @@ export function TopProducts() {
                       <span className="text-[var(--text-muted)] tabular-nums w-3">{i + 1}</span>
                       {product.name}
                     </span>
-                    <span className="text-xs font-semibold text-[var(--text-primary)] tabular-nums">
+                    <span className="text-xs font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
                       {formatPrice(product.revenue)}
                     </span>
                   </div>
