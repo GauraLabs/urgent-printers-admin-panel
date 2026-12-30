@@ -79,7 +79,7 @@ export function PriceMismatchTable() {
         </div>
       </div>
 
-      <div className={cn('rounded-lg border bg-card overflow-x-auto', isFetching && 'opacity-80')}>
+      <div className={cn('scroll-hint rounded-lg border bg-card overflow-x-auto', isFetching && 'opacity-80')}>
         <Table>
           <TableHeader>
             <TableRow>

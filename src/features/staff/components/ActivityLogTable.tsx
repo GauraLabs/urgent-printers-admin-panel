@@ -119,7 +119,7 @@ export function ActivityLogTable() {
             <div className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center text-[10px] font-bold text-primary flex-shrink-0">
               {initials}
             </div>
-            <div>
+            <div className="min-w-0 max-md:max-w-[52vw] max-md:[&>p]:truncate">
               <p className="text-[13px] font-medium text-foreground">{name}</p>
               <p className="text-[11px] text-muted-foreground">
                 {subtitle}
@@ -194,7 +194,7 @@ export function ActivityLogTable() {
       toolbar={
         <div className="flex flex-wrap items-center gap-2">
           <Select value={filters.actor_admin_id} onValueChange={(v) => setActorAdminId(v ?? '')}>
-            <SelectTrigger size="sm" className="w-44"><SelectValue placeholder="All admins" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by admin" size="sm" className="w-44"><SelectValue placeholder="All admins" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All admins</SelectItem>
               {staffOptions.map((m) => (
@@ -204,7 +204,7 @@ export function ActivityLogTable() {
           </Select>
 
           <Select value={filters.resource_type} onValueChange={(v) => setResourceType(v ?? '')}>
-            <SelectTrigger size="sm" className="w-40"><SelectValue placeholder="All resources" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by resource" size="sm" className="w-40"><SelectValue placeholder="All resources" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All resources</SelectItem>
               {RESOURCE_TYPES.map((t) => (
@@ -214,7 +214,7 @@ export function ActivityLogTable() {
           </Select>
 
           <Select value={filters.action} onValueChange={(v) => setAction(v ?? '')}>
-            <SelectTrigger size="sm" className="w-44"><SelectValue placeholder="All actions" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by action" size="sm" className="w-44"><SelectValue placeholder="All actions" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All actions</SelectItem>
               {Object.entries(ACTION_LABELS).map(([key, label]) => (

@@ -99,11 +99,11 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
           </p>
         </div>
       )}
-      <div className="overflow-x-auto rounded-xl border border-border">
+      <div className="scroll-hint overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-[12px]">
           <thead>
             <tr className="bg-muted/50 border-b border-border">
-              <th className="px-4 py-3 text-left font-semibold text-muted-foreground w-56 sticky left-0 bg-muted/50">
+              <th className="px-4 py-3 text-left font-semibold text-muted-foreground w-56 sticky left-0 bg-muted/50 max-md:z-10 max-md:w-36 max-md:bg-muted">
                 Staff Member
               </th>
               {channels.map((ch) => {
@@ -125,7 +125,7 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
           <tbody>
             {data.items.map((staff) => (
               <tr key={staff.admin_user_id} className="border-b border-border/60 hover:bg-muted/20 transition-colors">
-                <td className="px-4 py-2.5 sticky left-0 bg-card">
+                <td className="px-4 py-2.5 sticky left-0 bg-card max-md:z-10 max-md:max-w-36 max-md:px-3 max-md:[&>p]:truncate">
                   <p className="font-medium text-foreground">{staff.name}</p>
                   <p className="text-[11px] text-muted-foreground">{staff.email}</p>
                 </td>
@@ -143,6 +143,7 @@ function EventPreferencesMatrix({ eventType }: { eventType: NotificationEventTyp
                           <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                         ) : (
                           <Switch
+                            aria-label={`${ch.label} alerts for ${staff.name}`}
                             size="sm"
                             checked={staff.preferences[ch.key] ?? false}
                             disabled={disabled}

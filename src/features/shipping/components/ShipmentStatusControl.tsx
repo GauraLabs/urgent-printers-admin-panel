@@ -61,7 +61,7 @@ export function ShipmentStatusControl({ orderId, currentStatus, size = 'default'
   return (
     <>
       <Select value={selectValue} onValueChange={handleChange} disabled={mutation.isPending}>
-        <SelectTrigger size={size}>
+        <SelectTrigger aria-label="Shipment status" size={size}>
           <SelectValue placeholder="Set status" />
         </SelectTrigger>
         <SelectContent>

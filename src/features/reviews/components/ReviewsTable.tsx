@@ -13,6 +13,7 @@ import {
 import { ReplyDialog } from './ReplyDialog';
 import { useReviews, useUpdateReviewStatus } from '../hooks/useReviews';
 import { usePermissions } from '@/hooks/usePermissions';
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { formatDate } from '@/lib/utils/formatDate';
 import { ROUTES } from '@/lib/constants/routes';
 import Link from 'next/link';
@@ -37,6 +38,7 @@ export function ReviewsTable() {
   const statusMutation = useUpdateReviewStatus();
   const { canModerateReviews } = usePermissions();
   const [replyReview, setReplyReview] = useState<Review | null>(null);
+  const isNarrow = useIsNarrow();
 
   async function moderate(id: string, status: 'approved' | 'rejected', label: string) {
     try {
@@ -50,11 +52,22 @@ export function ReviewsTable() {
       id: 'customer',
       header: 'Customer',
       cell: ({ row }) => (
-        <div>
+        <div className="max-md:max-w-[44vw] max-md:[&>p:first-child]:truncate">
           <p className="text-[13px] font-semibold text-foreground">{row.original.customer_name}</p>
           <Link href={ROUTES.ORDER_DETAIL(row.original.order_id)} className="text-[11px] text-primary hover:underline font-mono">
             {row.original.order_number}
           </Link>
+          {isNarrow && (
+            <div className="mt-1 space-y-1">
+              <StarRow rating={row.original.rating} />
+              <p className="line-clamp-2 whitespace-normal text-xs text-muted-foreground">{row.original.body}</p>
+              <Badge
+                label={row.original.status.charAt(0).toUpperCase() + row.original.status.slice(1)}
+                variant={STATUS_VARIANT[row.original.status] ?? 'default'}
+                dot
+              />
+            </div>
+          )}
         </div>
       ),
     },
@@ -111,16 +124,16 @@ export function ReviewsTable() {
         if (!canModerateReviews) return null;
         return (
           <div className="flex items-center gap-1 justify-end">
-            <Button size="sm" variant="ghost" className="h-7 px-2 text-muted-foreground" onClick={() => setReplyReview(r)}>
+            <Button aria-label="Reply to review" size="sm" variant="ghost" className="h-7 px-2 text-muted-foreground" onClick={() => setReplyReview(r)}>
               <MessageSquare className="h-3.5 w-3.5" />
             </Button>
             {r.status !== 'approved' && (
-              <Button size="sm" variant="ghost" className="h-7 px-2 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30" onClick={() => moderate(r.id, 'approved', 'approved')} disabled={statusMutation.isPending}>
+              <Button aria-label="Approve review" size="sm" variant="ghost" className="h-7 px-2 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30" onClick={() => moderate(r.id, 'approved', 'approved')} disabled={statusMutation.isPending}>
                 <CheckCircle className="h-3.5 w-3.5" />
               </Button>
             )}
             {r.status !== 'rejected' && (
-              <Button size="sm" variant="ghost" className="h-7 px-2 text-destructive hover:bg-destructive/10" onClick={() => moderate(r.id, 'rejected', 'rejected')} disabled={statusMutation.isPending}>
+              <Button aria-label="Reject review" size="sm" variant="ghost" className="h-7 px-2 text-destructive hover:bg-destructive/10" onClick={() => moderate(r.id, 'rejected', 'rejected')} disabled={statusMutation.isPending}>
                 <XCircle className="h-3.5 w-3.5" />
               </Button>
             )}
@@ -151,7 +164,7 @@ export function ReviewsTable() {
         emptyMessage="No reviews found."
         toolbar={
           <Select value={filters.status} onValueChange={(v) => setStatus(v ?? '')}>
-            <SelectTrigger size="sm" className="w-36"><SelectValue placeholder="All statuses" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by status" size="sm" className="w-36"><SelectValue placeholder="All statuses" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All statuses</SelectItem>
               <SelectItem value="pending">Pending</SelectItem>

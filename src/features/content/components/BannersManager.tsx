@@ -79,28 +79,28 @@ export function BannersManager() {
                 <BannerForm banner={banner} onSubmit={handleSubmit} onCancel={() => setEditing(null)} isLoading={update.isPending} />
               </div>
             ) : (
-              <div className="flex items-center gap-4 p-3">
+              <div className="flex items-center gap-4 p-3 max-sm:gap-2">
                 {/* Reorder */}
                 {canManageContent && (
                   <div className="flex flex-col gap-0.5 flex-shrink-0">
-                    <button onClick={() => move(banner.id, 'up')} className="p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
+                    <button aria-label={`Move ${banner.title} up`} onClick={() => move(banner.id, 'up')} className="touch-target p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
-                    <button onClick={() => move(banner.id, 'down')} className="p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
+                    <button aria-label={`Move ${banner.title} down`} onClick={() => move(banner.id, 'down')} className="touch-target p-1 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 )}
 
                 {/* Image preview */}
-                <div className="w-24 h-14 flex-shrink-0 rounded-lg overflow-hidden bg-[var(--surface-secondary)] border border-[var(--border)]">
+                <div className="w-24 h-14 max-sm:w-16 max-sm:h-10 flex-shrink-0 rounded-lg overflow-hidden bg-[var(--surface-secondary)] border border-[var(--border)]">
                   <img src={banner.thumb_url ?? banner.image_url} alt={banner.title} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>'; }} />
                 </div>
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold text-[var(--text-primary)] truncate">{banner.title}</p>
+                  <div className="flex items-center gap-2 max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                    <p className="text-sm font-semibold text-[var(--text-primary)] truncate max-sm:max-w-full max-sm:whitespace-normal">{banner.title}</p>
                     <ActiveBadge active={banner.is_active} />
                   </div>
                   {banner.subtitle && <p className="text-xs text-[var(--text-muted)] truncate">{banner.subtitle}</p>}
@@ -109,11 +109,11 @@ export function BannersManager() {
 
                 {/* Actions */}
                 {canManageContent && (
-                  <div className="flex items-center gap-1 flex-shrink-0">
-                    <button onClick={() => setEditing(banner)} className="p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                  <div className="flex items-center gap-1 flex-shrink-0 max-sm:flex-col">
+                    <button aria-label={`Edit ${banner.title}`} onClick={() => setEditing(banner)} className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)] transition-colors">
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button onClick={() => setDeleteTarget(banner)} className="p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)] transition-colors">
+                    <button aria-label={`Delete ${banner.title}`} onClick={() => setDeleteTarget(banner)} className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)] transition-colors">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>

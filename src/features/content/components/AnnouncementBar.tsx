@@ -163,14 +163,14 @@ export function AnnouncementBar() {
                 Insert {TIMER_PLACEHOLDER}
               </Button>
             </div>
-            <input {...register('message')} className={cls.input} placeholder="Free shipping on orders above ₹2,000!" />
+            <input {...register('message')} aria-label="Message" className={cls.input} placeholder="Free shipping on orders above ₹2,000!" />
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">
               Tip: include <code>{TIMER_PLACEHOLDER}</code> anywhere in your message to show a live countdown there, e.g. &ldquo;Flash Sale Ends In {TIMER_PLACEHOLDER}&rdquo;. Requires a countdown deadline below — otherwise the placeholder is removed automatically.
             </p>
             {errors.message && <p className={cls.err}>{errors.message.message}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={cls.label}>Link URL</label>
               <LinkUrlPicker
@@ -182,21 +182,23 @@ export function AnnouncementBar() {
             </div>
             <div>
               <label className={cls.label}>Link Text</label>
-              <input {...register('link_text')} className={cls.input} placeholder="Shop Now" />
+              <input {...register('link_text')} aria-label="Link text" className={cls.input} placeholder="Shop Now" />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={cls.label}>Background Colour</label>
               <div className="flex gap-2 items-center">
                 <input
                   type="color"
+                  aria-label="Background colour picker"
                   value={/^#[0-9A-Fa-f]{6}$/.test(watch('bg_color')) ? watch('bg_color') : '#3b82f6'}
                   onChange={(e) => setValue('bg_color', e.target.value, { shouldValidate: true, shouldDirty: true })}
                   className="h-8 w-12 p-0.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer"
                 />
                 <input
+                  aria-label="Background colour hex"
                   value={watch('bg_color') ?? ''}
                   onChange={(e) => setValue('bg_color', e.target.value, { shouldValidate: true, shouldDirty: true })}
                   className={`${cls.input} flex-1 font-mono text-xs`}
@@ -210,11 +212,13 @@ export function AnnouncementBar() {
               <div className="flex gap-2 items-center">
                 <input
                   type="color"
+                  aria-label="Text colour picker"
                   value={/^#[0-9A-Fa-f]{6}$/.test(watch('text_color')) ? watch('text_color') : '#ffffff'}
                   onChange={(e) => setValue('text_color', e.target.value, { shouldValidate: true, shouldDirty: true })}
                   className="h-8 w-12 p-0.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer"
                 />
                 <input
+                  aria-label="Text colour hex"
                   value={watch('text_color') ?? ''}
                   onChange={(e) => setValue('text_color', e.target.value, { shouldValidate: true, shouldDirty: true })}
                   className={`${cls.input} flex-1 font-mono text-xs`}
@@ -227,7 +231,7 @@ export function AnnouncementBar() {
 
           <div>
             <label className={cls.label}>Countdown deadline (IST, optional)</label>
-            <input {...register('countdown_end_at')} type="datetime-local" className={cls.input} />
+            <input {...register('countdown_end_at')} aria-label="Countdown deadline" type="datetime-local" className={cls.input} />
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">
               Only shown if you include <code>{TIMER_PLACEHOLDER}</code> in your message above. Leave this blank (or omit <code>{TIMER_PLACEHOLDER}</code>) to skip the timer entirely.
             </p>

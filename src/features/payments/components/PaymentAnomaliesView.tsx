@@ -105,7 +105,7 @@ function AnomaliesTab() {
       toolbar={
         <div className="flex flex-wrap items-center gap-3">
           <Select value={filters.event_type ?? ''} onValueChange={(v) => setEventType(v || undefined)}>
-            <SelectTrigger size="sm" className="w-56"><SelectValue placeholder="All event types" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by event type" size="sm" className="w-56"><SelectValue placeholder="All event types" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All event types</SelectItem>
               {Object.entries(ANOMALY_EVENT_LABELS).map(([value, label]) => (
@@ -164,7 +164,7 @@ export function PaymentAnomaliesView() {
               aria-selected={tab === value}
               onClick={() => setTab(value)}
               className={cn(
-                'px-3 py-1.5 text-xs rounded-md cursor-pointer transition-colors',
+                'px-3 py-1.5 pointer-coarse:min-h-10 text-xs rounded-md cursor-pointer transition-colors',
                 tab === value ? 'bg-[var(--surface-secondary)] font-medium text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
               )}
             >

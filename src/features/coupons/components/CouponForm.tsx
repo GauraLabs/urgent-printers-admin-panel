@@ -128,7 +128,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl space-y-5">
       {/* Code + description */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor={fid('code')} className={labelCls}>Coupon Code *</label>
           <input id={fid('code')} {...register('code')} className={`${inputCls} font-mono uppercase tracking-wider`} placeholder="SAVE10" />
@@ -143,7 +143,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
       {/* Discount */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <p className="text-xs font-semibold text-[var(--text-primary)]">Discount</p>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label id={fid('discount_type-label')} className={labelCls}>Type *</label>
             <Select value={discountType} onValueChange={(v) => setValue('discount_type', (v ?? 'percentage') as 'percentage' | 'fixed', { shouldValidate: true })}>
@@ -173,7 +173,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
       {/* Conditions */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <p className="text-xs font-semibold text-[var(--text-primary)]">Conditions & Limits</p>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={fid('min_order_amount')} className={labelCls}>Minimum Order (₹)</label>
             <input id={fid('min_order_amount')} {...register('min_order_amount', { setValueAs: optNum })} type="number" className={inputCls} placeholder="e.g. 500" />
@@ -222,7 +222,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
       {/* Validity */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <p className="text-xs font-semibold text-[var(--text-primary)]">Validity Period</p>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={fid('valid_from')} className={labelCls}>Valid From *</label>
             <input id={fid('valid_from')} {...register('valid_from')} type="date" className={inputCls} />

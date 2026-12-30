@@ -24,7 +24,7 @@ export function ShipmentsTable() {
       id: 'tracking',
       header: 'Tracking #',
       cell: ({ row }) => (
-        <span className="font-mono text-[12px] font-semibold text-foreground">{row.original.tracking_number ?? '—'}</span>
+        <span className="font-mono text-[12px] font-semibold text-foreground max-md:block max-md:max-w-[44vw] max-md:truncate">{row.original.tracking_number ?? '—'}</span>
       ),
     },
     {

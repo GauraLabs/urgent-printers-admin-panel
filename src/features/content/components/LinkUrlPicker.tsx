@@ -69,7 +69,7 @@ export function LinkUrlPicker({ value, onChange, error, disabled }: LinkUrlPicke
   return (
     <div>
       <Select value={selectValue} onValueChange={handleSelectChange} disabled={disabled}>
-        <SelectTrigger className="w-full"><SelectValue placeholder="No link" /></SelectTrigger>
+        <SelectTrigger aria-label="Link destination" className="w-full"><SelectValue placeholder="No link" /></SelectTrigger>
         <SelectContent>
           <SelectItem value={NONE_VALUE}>No link</SelectItem>
           <SelectGroup>
@@ -91,6 +91,7 @@ export function LinkUrlPicker({ value, onChange, error, disabled }: LinkUrlPicke
       </Select>
       {selectValue === CUSTOM_VALUE && (
         <input
+          aria-label="Custom link URL"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}

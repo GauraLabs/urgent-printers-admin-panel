@@ -113,7 +113,7 @@ export function StaffForm({ member, onSuccess, onCancel }: StaffFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {/* Basic fields */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Full Name *</label>
           <input {...register('name')} className={cls.input} placeholder="Raj Kumar" />
@@ -132,7 +132,7 @@ export function StaffForm({ member, onSuccess, onCancel }: StaffFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Role *</label>
           <Select value={role} onValueChange={handleRoleChange}>

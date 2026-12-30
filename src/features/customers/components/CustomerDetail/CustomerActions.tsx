@@ -56,7 +56,7 @@ export function CustomerActions({ customer }: { customer: CustomerWithDetails })
           {customer.email && (
             <a
               href={`mailto:${customer.email}`}
-              className="flex items-center gap-2 w-full px-3 py-2 text-xs border border-[var(--border)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 pointer-coarse:min-h-10 text-xs border border-[var(--border)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition-colors"
             >
               <Mail className="h-3.5 w-3.5" /> Send Email
             </a>
@@ -65,14 +65,14 @@ export function CustomerActions({ customer }: { customer: CustomerWithDetails })
           {isBanned ? (
             <button
               onClick={() => setConfirmUnban(true)}
-              className="flex items-center gap-2 w-full px-3 py-2 text-xs border border-[var(--success-border)] rounded-lg text-green-700 hover:bg-[var(--success-bg)] transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 pointer-coarse:min-h-10 text-xs border border-[var(--success-border)] rounded-lg text-green-700 hover:bg-[var(--success-bg)] transition-colors"
             >
               <ShieldCheck className="h-3.5 w-3.5" /> Reinstate Customer
             </button>
           ) : (
             <button
               onClick={() => setConfirmBan(true)}
-              className="flex items-center gap-2 w-full px-3 py-2 text-xs border border-[var(--danger-border)] rounded-lg text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 pointer-coarse:min-h-10 text-xs border border-[var(--danger-border)] rounded-lg text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors"
             >
               <ShieldOff className="h-3.5 w-3.5" /> Ban Customer
             </button>

@@ -88,6 +88,7 @@ export function EmergencyOrderHalt() {
           </div>
         </div>
         <Switch
+          aria-label="Halt new orders"
           checked={isHalted}
           onCheckedChange={handleToggle}
           disabled={!canManageSettings || mutation.isPending}
