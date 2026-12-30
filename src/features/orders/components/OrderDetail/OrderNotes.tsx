@@ -47,15 +47,17 @@ export function OrderNotes({ orderId, notes }: { orderId: string; notes: OrderNo
       <form onSubmit={submit} className="flex gap-2">
         <input
           type="text"
+          aria-label="Order note"
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={`Add a note as ${user?.name ?? 'Admin'}…`}
-          className="flex-1 px-3 py-2 text-sm bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
+          className="min-w-0 flex-1 px-3 py-2 text-sm bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
         />
         <button
           type="submit"
+          aria-label="Add note"
           disabled={!text.trim() || mutation.isPending}
-          className="px-3 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-[var(--primary-hover)] disabled:opacity-50 transition-colors flex-shrink-0"
+          className="touch-target px-3 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-[var(--primary-hover)] disabled:opacity-50 transition-colors flex-shrink-0"
         >
           <Send className="h-4 w-4" />
         </button>

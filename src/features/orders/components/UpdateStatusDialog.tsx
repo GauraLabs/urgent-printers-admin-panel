@@ -97,7 +97,7 @@ export function UpdateStatusDialog({
               Current: <span className="font-medium text-[var(--text-primary)]">{ORDER_STATUS_LABELS[currentStatus]}</span>
             </p>
             <Select value={selectedStatus} onValueChange={(v) => setValue('status', v ?? '', { shouldValidate: true })}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger aria-label="New status" className="w-full">
                 <SelectValue placeholder="Select new status" />
               </SelectTrigger>
               <SelectContent>

@@ -19,9 +19,9 @@ function ArtworkSection({ item }: { item: OrderItem }) {
     return (
       <div className="mt-3 pt-3 border-t border-[var(--border-subtle)]">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+          <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-[var(--text-secondary)]">
             <Paperclip className="h-3.5 w-3.5 flex-shrink-0 text-[var(--text-muted)]" />
-            <span className="font-medium text-[var(--text-primary)]">
+            <span className="min-w-0 font-medium text-[var(--text-primary)] [overflow-wrap:anywhere]">
               {item.artwork_filename ?? item.artwork_file_key ?? 'Artwork file'}
             </span>
           </span>
@@ -38,11 +38,11 @@ function ArtworkSection({ item }: { item: OrderItem }) {
           <LayoutTemplate className="h-3.5 w-3.5 text-[var(--text-muted)]" />
           Template data
         </p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
           {Object.entries(item.template_data).map(([key, value]) => (
             <div key={key} className="contents">
               <dt className="text-[11px] text-[var(--text-muted)] whitespace-nowrap">{titleCase(key)}</dt>
-              <dd className="text-[11px] text-[var(--text-primary)] break-words">{value}</dd>
+              <dd className="text-[11px] text-[var(--text-primary)] break-words [overflow-wrap:anywhere]">{value}</dd>
             </div>
           ))}
         </dl>
@@ -83,7 +83,7 @@ export function OrderItems({ items }: { items: OrderItem[] }) {
           return (
             <li key={item.id} className="p-4">
               {/* Header row */}
-              <div className="flex items-start gap-3">
+              <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
                 {item.thumbnail_url ? (
                   <div className="w-12 h-12 rounded-lg overflow-hidden border border-[var(--border)] flex-shrink-0 bg-[var(--surface-secondary)]">
                     <Image
@@ -109,11 +109,11 @@ export function OrderItems({ items }: { items: OrderItem[] }) {
                       label={item.category_name}
                       variant="info"
                       dot={false}
-                      className="mt-1"
+                      className="mt-1 max-w-full max-md:whitespace-normal"
                     />
                   )}
                 </div>
-                <div className="text-right flex-shrink-0">
+                <div className="text-right flex-shrink-0 max-sm:basis-full max-sm:border-t max-sm:border-[var(--border-subtle)] max-sm:pt-2">
                   <p className="text-sm font-semibold text-[var(--text-primary)] tabular-nums">
                     {formatPrice(item.total_price)}
                   </p>

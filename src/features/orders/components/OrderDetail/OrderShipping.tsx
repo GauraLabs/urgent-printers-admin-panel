@@ -54,12 +54,12 @@ function InvoiceActions({ orderId, orderNumber }: { orderId: string; orderNumber
   }
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
         onClick={handlePrintInvoice}
         disabled={invoiceMutation.isPending}
-        className="flex items-center gap-1.5 text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:no-underline"
+        className="touch-target flex items-center gap-1.5 text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:no-underline"
       >
         <Printer className="h-3.5 w-3.5" />
         {pendingAction === 'print' ? 'Opening…' : 'Print Invoice'}
@@ -68,7 +68,7 @@ function InvoiceActions({ orderId, orderNumber }: { orderId: string; orderNumber
         type="button"
         onClick={handleDownloadInvoice}
         disabled={invoiceMutation.isPending}
-        className="flex items-center gap-1.5 text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:no-underline"
+        className="touch-target flex items-center gap-1.5 text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:no-underline"
       >
         <Download className="h-3.5 w-3.5" />
         {pendingAction === 'download' ? 'Downloading…' : 'Download Invoice'}
@@ -103,7 +103,7 @@ export function OrderShipping({ address, shipping, orderId, orderNumber, orderSt
             {address.line1}{address.line2 ? `, ${address.line2}` : ''}<br />
             {address.city}, {address.state} {address.pincode}<br />
             {address.phone && (
-              <a href={`tel:${address.phone}`} className="text-[var(--primary)] hover:underline">{address.phone}</a>
+              <a href={`tel:${address.phone}`} className="text-[var(--primary)] hover:underline pointer-coarse:inline-block pointer-coarse:py-2">{address.phone}</a>
             )}
           </address>
         </div>
@@ -164,7 +164,7 @@ export function OrderShipping({ address, shipping, orderId, orderNumber, orderSt
             )}
             {shipping.tracking_url ? (
               <a href={shipping.tracking_url} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-1 text-xs text-[var(--primary)] hover:underline mt-1">
+                className="touch-target flex items-center gap-1 text-xs text-[var(--primary)] hover:underline mt-1">
                 Track shipment <ExternalLink className="h-3 w-3" />
               </a>
             ) : shipping.shipment_source === 'manual' && (
@@ -180,7 +180,7 @@ export function OrderShipping({ address, shipping, orderId, orderNumber, orderSt
             <button
               type="button"
               onClick={() => setManualOpen(true)}
-              className="flex items-center gap-1.5 text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer"
+              className="touch-target flex items-center gap-1.5 text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer"
             >
               <PackagePlus className="h-3.5 w-3.5" /> Enter shipment manually
             </button>

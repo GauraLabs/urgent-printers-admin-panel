@@ -115,7 +115,7 @@ export function BatchDispatchDialog({ open, onOpenChange, orders, onSuccess }: B
               const entry = serviceability[order.order_id];
               const isManual = manuallyDispatched.has(order.order_id);
               return (
-                <div key={order.order_id} className="flex items-center gap-3 p-2.5 bg-[var(--surface-secondary)] rounded-lg">
+                <div key={order.order_id} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 p-2.5 bg-[var(--surface-secondary)] rounded-lg">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-semibold text-[var(--text-primary)] font-mono">{order.order_number}</p>
                     <p className="text-[11px] text-[var(--text-muted)] truncate">{order.customer_name} · {order.product_name}</p>
@@ -128,13 +128,13 @@ export function BatchDispatchDialog({ open, onOpenChange, orders, onSuccess }: B
                       <CheckCircle2 className="h-3.5 w-3.5" /> Dispatched manually
                     </span>
                   ) : (
-                    <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                    <div className="flex flex-col items-end gap-1 flex-shrink-0 max-sm:w-full">
                       {!entry?.error && (
                         <Select
                           value={selected[order.order_id] ?? ''}
                           onValueChange={(v) => setSelected((prev) => ({ ...prev, [order.order_id]: v ?? '' }))}
                         >
-                          <SelectTrigger size="sm" className="w-60">
+                          <SelectTrigger size="sm" className="w-full sm:w-60">
                             <SelectValue placeholder="Courier" />
                           </SelectTrigger>
                           <SelectContent className="min-w-72">

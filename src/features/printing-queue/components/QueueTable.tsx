@@ -19,6 +19,7 @@ import {
 import { formatDate } from '@/lib/utils/formatDate';
 import { TurnaroundBadge } from '@/components/common/StatusBadge';
 import { cn } from '@/lib/utils/cn';
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { ROUTES } from '@/lib/constants/routes';
 import type { PrintingQueueItem, QueueStatus } from '@/lib/api/printingQueue';
 
@@ -37,6 +38,7 @@ interface QueueTableProps {
 
 export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
   const router = useRouter();
+  const isNarrow = useIsNarrow();
   const [batchOrders, setBatchOrders] = useState<PrintingQueueItem[]>([]);
   const [batchOpen, setBatchOpen] = useState(false);
   const [reuploadItem, setReuploadItem] = useState<PrintingQueueItem | null>(null);
@@ -82,9 +84,17 @@ export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
       accessorKey: 'order_number',
       header: 'Order',
       cell: ({ row }) => (
-        <Link href={ROUTES.ORDER_DETAIL(row.original.order_id)} className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline">
-          {row.original.order_number}
-        </Link>
+        <div>
+          <Link href={ROUTES.ORDER_DETAIL(row.original.order_id)} className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline">
+            {row.original.order_number}
+          </Link>
+          {isNarrow && (
+            <div className="mt-1 max-w-[36vw] text-[11px] text-[var(--text-muted)]">
+              <p className="truncate">{row.original.customer_name}</p>
+              <p className="truncate">{row.original.quantity.toLocaleString()} × {row.original.product_name}</p>
+            </div>
+          )}
+        </div>
       ),
     },
     {
@@ -136,7 +146,7 @@ export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
       cell: ({ row }) => {
         const item = row.original;
         return (
-          <div className="flex items-center gap-1.5 justify-end">
+          <div className="flex items-center gap-1.5 justify-end max-sm:flex-col max-sm:items-stretch">
             {item.status === 'artwork_pending' && (
               <>
                 <Button size="sm" className="h-7 text-xs px-2.5" onClick={() => handleApprove(item)} disabled={approveArtwork.isPending}>
@@ -146,7 +156,7 @@ export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
                   <AlertCircle className="h-3.5 w-3.5" /> Reupload
                 </Button>
                 {item.artwork_file_url && (
-                  <a href={item.artwork_file_url} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors" title="View artwork">
+                  <a href={item.artwork_file_url} target="_blank" rel="noopener noreferrer" className="touch-target max-sm:self-center p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors" title="View artwork" aria-label={`View artwork for ${item.order_number}`}>
                     <FileImage className="h-4 w-4" />
                   </a>
                 )}
@@ -174,10 +184,13 @@ export function QueueTable({ items, tabStatus, isLoading }: QueueTableProps) {
     },
   ];
 
+  const actionsColumn = columns[columns.length - 1];
+  const orderedColumns = isNarrow ? [columns[0], actionsColumn, ...columns.slice(1, -1)] : columns;
+
   return (
     <>
       <DataTable
-        columns={columns}
+        columns={orderedColumns}
         data={items}
         isLoading={isLoading}
         enableRowSelection

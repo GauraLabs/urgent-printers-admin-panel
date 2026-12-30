@@ -62,7 +62,7 @@ export function OrderFilters({
         onValueChange={(v) => onStatus(v ? (v as OrderStatus) : undefined)}
 
       >
-        <SelectTrigger size="sm" className="w-40">
+        <SelectTrigger aria-label="Filter by status" size="sm" className="w-40">
           <SelectValue placeholder="All statuses" />
         </SelectTrigger>
         <SelectContent>
@@ -79,7 +79,7 @@ export function OrderFilters({
         value={turnaround ?? ''}
         onValueChange={(v) => onTurnaround(v || undefined)}
       >
-        <SelectTrigger size="sm" className="w-36">
+        <SelectTrigger aria-label="Filter by type" size="sm" className="w-36">
           <SelectValue placeholder="All types" />
         </SelectTrigger>
         <SelectContent>
