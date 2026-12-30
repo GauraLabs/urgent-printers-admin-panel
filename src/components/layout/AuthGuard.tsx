@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { refreshSession } from '@/lib/api/auth';
 import { hasPermission } from '@/lib/utils/permissions';
+import { loginUrl } from '@/lib/utils/redirect';
 import { Spinner } from '@/components/common/Spinner';
 import type { Permission } from '@/types';
 
@@ -27,7 +28,7 @@ export function AuthGuard({ children, requiredPermission }: AuthGuardProps) {
     attempted.current = true;
 
     if (!isAuthenticated || !user) {
-      router.replace('/login');
+      router.replace(loginUrl());
       return;
     }
 
@@ -42,7 +43,7 @@ export function AuthGuard({ children, requiredPermission }: AuthGuardProps) {
       })
       .catch(() => {
         logout();
-        router.replace('/login');
+        router.replace(loginUrl());
       });
   }, [_hasHydrated]); // eslint-disable-line react-hooks/exhaustive-deps
 

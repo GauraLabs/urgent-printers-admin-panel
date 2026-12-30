@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
+import { postLoginPath } from '@/lib/utils/redirect';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -13,7 +14,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     // Only redirect once the store has rehydrated — before that, isAuthenticated
     // is always false (default) and we'd never redirect a legitimate logged-in user.
     if (_hasHydrated && isAuthenticated) {
-      router.replace('/dashboard');
+      router.replace(postLoginPath());
     }
   }, [_hasHydrated, isAuthenticated, router]);
 

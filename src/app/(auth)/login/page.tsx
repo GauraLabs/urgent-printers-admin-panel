@@ -12,6 +12,7 @@ import { useAuthStore } from '@/store/authStore';
 import { loginUser } from '@/lib/api/auth';
 import { loginErrorMessage } from '@/lib/api/loginError';
 import { cn } from '@/lib/utils/cn';
+import { postLoginPath } from '@/lib/utils/redirect';
 import type { Metadata } from 'next';
 
 const schema = z.object({
@@ -40,9 +41,10 @@ export default function LoginPage() {
     setServerError(null);
     try {
       const res = await loginUser(values);
+      const destination = postLoginPath();
       setAuth(res.user, res.access_token);
       toast.success(`Welcome back, ${res.user.name.split(' ')[0]}!`);
-      router.replace('/dashboard');
+      router.replace(destination);
     } catch (err: unknown) {
       const msg = loginErrorMessage(err);
       setServerError(msg);

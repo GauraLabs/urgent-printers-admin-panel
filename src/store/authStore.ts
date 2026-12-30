@@ -2,6 +2,17 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AdminUser } from '@/types';
 
+// Its own key so other tabs can tell a deliberate sign out from an expired session.
+const SIGNED_OUT_KEY = 'up-admin-signed-out';
+
+export function markSignedOut(): void {
+  localStorage.setItem(SIGNED_OUT_KEY, '1');
+}
+
+export function wasSignedOut(): boolean {
+  return localStorage.getItem(SIGNED_OUT_KEY) !== null;
+}
+
 interface AuthStore {
   user: AdminUser | null;
   token: string | null;
@@ -21,7 +32,10 @@ export const useAuthStore = create<AuthStore>()(
       token: null,
       isAuthenticated: false,
       _hasHydrated: false,
-      setAuth: (user, token) => set({ user, token, isAuthenticated: true }),
+      setAuth: (user, token) => {
+        localStorage.removeItem(SIGNED_OUT_KEY);
+        set({ user, token, isAuthenticated: true });
+      },
       setToken: (token) => set({ token }),
       logout: () => set({ user: null, token: null, isAuthenticated: false }),
       _setHasHydrated: (value) => set({ _hasHydrated: value }),
