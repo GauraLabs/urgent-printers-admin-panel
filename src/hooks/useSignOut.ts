@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { logoutUser } from '@/lib/api/auth';
-import { useAuthStore } from '@/store/authStore';
+import { markSignedOut, useAuthStore } from '@/store/authStore';
 
 export const SIGN_OUT_CAP_MS = 5000;
 
@@ -18,6 +18,7 @@ export function useSignOut(onSignedOut?: () => void) {
     if (started.current) return;
     started.current = true;
     setIsSigningOut(true);
+    markSignedOut();
 
     let timer: ReturnType<typeof setTimeout> | undefined;
     // The request is not aborted at the cap: a late response still revokes the

@@ -1,6 +1,8 @@
 import axios, { type AxiosRequestConfig, type AxiosError } from 'axios';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore, wasSignedOut } from '@/store/authStore';
 import type { ApiError } from '@/types';
+import { ROUTES } from '@/lib/constants/routes';
+import { loginUrl } from '@/lib/utils/redirect';
 import { formatValidationDetail, parseValidationDetail } from './validationErrors';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000/api/v1';
@@ -33,6 +35,16 @@ let failedQueue: Array<{ resolve: (v: string) => void; reject: (e: unknown) => v
 function processQueue(error: unknown, token: string | null) {
   failedQueue.forEach((p) => (error ? p.reject(error) : p.resolve(token!)));
   failedQueue = [];
+}
+
+function endExpiredSession(): void {
+  const { isAuthenticated, logout } = useAuthStore.getState();
+  // A late 401 after the session already ended must not overwrite that navigation.
+  if (!isAuthenticated) return;
+  logout();
+  if (typeof window !== 'undefined') {
+    window.location.href = wasSignedOut() ? ROUTES.LOGIN : loginUrl();
+  }
 }
 
 apiClient.interceptors.response.use(
@@ -92,8 +104,7 @@ apiClient.interceptors.response.use(
       return apiClient(original);
     } catch (refreshError) {
       processQueue(refreshError, null);
-      useAuthStore.getState().logout();
-      if (typeof window !== 'undefined') window.location.href = '/login';
+      endExpiredSession();
       throw toApiError(refreshError as AxiosError);
     } finally {
       isRefreshing = false;
