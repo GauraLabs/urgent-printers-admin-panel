@@ -9,6 +9,7 @@ import { ExportButton } from '@/components/common/ExportButton';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { usePayments } from '../hooks/usePayments';
 import { Badge, PaymentStatusBadge } from '@/components/common/StatusBadge';
 import { formatPrice } from '@/lib/utils/formatPrice';
@@ -16,6 +17,8 @@ import { formatDateTime } from '@/lib/utils/formatDate';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants/routes';
 import type { Payment, PaymentStatus } from '@/types';
+
+const STATUS_FILTER_LABELS: Record<string, string> = { paid: 'Paid', pending: 'Pending', failed: 'Failed', refunded: 'Refunded', refund_pending: 'Refund Pending' };
 
 export function PaymentsTable() {
   const isNarrow = useIsNarrow();
@@ -111,14 +114,10 @@ export function PaymentsTable() {
         <div className="flex flex-wrap items-center gap-2">
           <SearchInput placeholder="Search order, customer…" onChange={setSearch} className="w-52" />
           <Select value={filters.status ?? ''} onValueChange={(v) => setStatus(v ? v as PaymentStatus : undefined)}>
-            <SelectTrigger aria-label="Filter by status" size="sm" className="w-36"><SelectValue placeholder="All statuses" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by status" size="sm" className="w-36"><SelectValue>{selectLabel(STATUS_FILTER_LABELS, { placeholder: 'All statuses' })}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All statuses</SelectItem>
-              <SelectItem value="paid">Paid</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-              <SelectItem value="failed">Failed</SelectItem>
-              <SelectItem value="refunded">Refunded</SelectItem>
-              <SelectItem value="refund_pending">Refund Pending</SelectItem>
+              {Object.entries(STATUS_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
             </SelectContent>
           </Select>
           {(filters.search || filters.status) && (

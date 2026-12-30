@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog';
@@ -62,7 +63,7 @@ export function ShipmentStatusControl({ orderId, currentStatus, size = 'default'
     <>
       <Select value={selectValue} onValueChange={handleChange} disabled={mutation.isPending}>
         <SelectTrigger aria-label="Shipment status" size={size}>
-          <SelectValue placeholder="Set status" />
+          <SelectValue>{selectLabel(SHIPMENT_STATUS_LABEL, { placeholder: 'Set status' })}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           {SELECTABLE_STATUSES.map((s) => (

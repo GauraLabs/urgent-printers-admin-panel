@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import {
   Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { useCategories } from '@/features/categories/hooks/useCategories';
 
 // Mirrors backend's `_validate_link_url` in urgent-printers-backend/app/schemas/admin.py
@@ -69,7 +70,11 @@ export function LinkUrlPicker({ value, onChange, error, disabled }: LinkUrlPicke
   return (
     <div>
       <Select value={selectValue} onValueChange={handleSelectChange} disabled={disabled}>
-        <SelectTrigger aria-label="Link destination" className="w-full"><SelectValue placeholder="No link" /></SelectTrigger>
+        <SelectTrigger aria-label="Link destination" className="w-full"><SelectValue>{selectLabel({
+            [NONE_VALUE]: 'No link',
+            [CUSTOM_VALUE]: 'Custom URL…',
+            ...Object.fromEntries([...STATIC_PAGES, ...categoryOptions].map((o) => [o.value, o.label])),
+          }, { placeholder: 'No link' })}</SelectValue></SelectTrigger>
         <SelectContent>
           <SelectItem value={NONE_VALUE}>No link</SelectItem>
           <SelectGroup>

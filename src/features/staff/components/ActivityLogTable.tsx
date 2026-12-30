@@ -8,6 +8,7 @@ import { ExportButton } from '@/components/common/ExportButton';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { useActivityLog, useStaff } from '../hooks/useStaff';
 import { ROLE_LABELS } from '@/lib/constants/roles';
 import { formatDateTime } from '@/lib/utils/formatDate';
@@ -32,6 +33,7 @@ const ACTION_ICON: Record<string, { icon: React.ElementType; cls: string }> = {
 };
 
 const RESOURCE_TYPES = ['admin_user', 'category', 'product', 'content'];
+const RESOURCE_LABELS = Object.fromEntries(RESOURCE_TYPES.map((t) => [t, t.replace(/_/g, ' ')]));
 
 /** Human-readable rendering of the meta JSON. */
 function renderMeta(action: string, meta: Record<string, unknown>): React.ReactNode {
@@ -194,7 +196,7 @@ export function ActivityLogTable() {
       toolbar={
         <div className="flex flex-wrap items-center gap-2">
           <Select value={filters.actor_admin_id} onValueChange={(v) => setActorAdminId(v ?? '')}>
-            <SelectTrigger aria-label="Filter by admin" size="sm" className="w-44"><SelectValue placeholder="All admins" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by admin" size="sm" className="w-44"><SelectValue>{selectLabel(Object.fromEntries(staffOptions.map((m) => [m.id, m.name])), { placeholder: 'All admins', missing: 'Selected admin' })}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All admins</SelectItem>
               {staffOptions.map((m) => (
@@ -204,7 +206,7 @@ export function ActivityLogTable() {
           </Select>
 
           <Select value={filters.resource_type} onValueChange={(v) => setResourceType(v ?? '')}>
-            <SelectTrigger aria-label="Filter by resource" size="sm" className="w-40"><SelectValue placeholder="All resources" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by resource" size="sm" className="w-40"><SelectValue>{selectLabel(RESOURCE_LABELS, { placeholder: 'All resources' })}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All resources</SelectItem>
               {RESOURCE_TYPES.map((t) => (
@@ -214,7 +216,7 @@ export function ActivityLogTable() {
           </Select>
 
           <Select value={filters.action} onValueChange={(v) => setAction(v ?? '')}>
-            <SelectTrigger aria-label="Filter by action" size="sm" className="w-44"><SelectValue placeholder="All actions" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by action" size="sm" className="w-44"><SelectValue>{selectLabel(ACTION_LABELS, { placeholder: 'All actions' })}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All actions</SelectItem>
               {Object.entries(ACTION_LABELS).map(([key, label]) => (

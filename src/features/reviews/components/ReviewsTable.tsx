@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { ReplyDialog } from './ReplyDialog';
 import { useReviews, useUpdateReviewStatus } from '../hooks/useReviews';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -18,6 +19,8 @@ import { formatDate } from '@/lib/utils/formatDate';
 import { ROUTES } from '@/lib/constants/routes';
 import Link from 'next/link';
 import type { Review } from '@/types';
+
+const STATUS_FILTER_LABELS: Record<string, string> = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected' };
 
 const STATUS_VARIANT: Record<string, 'warning' | 'success' | 'danger'> = {
   pending: 'warning', approved: 'success', rejected: 'danger',
@@ -164,12 +167,10 @@ export function ReviewsTable() {
         emptyMessage="No reviews found."
         toolbar={
           <Select value={filters.status} onValueChange={(v) => setStatus(v ?? '')}>
-            <SelectTrigger aria-label="Filter by status" size="sm" className="w-36"><SelectValue placeholder="All statuses" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by status" size="sm" className="w-36"><SelectValue>{selectLabel(STATUS_FILTER_LABELS, { placeholder: 'All statuses' })}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">All statuses</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-              <SelectItem value="approved">Approved</SelectItem>
-              <SelectItem value="rejected">Rejected</SelectItem>
+              {Object.entries(STATUS_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
             </SelectContent>
           </Select>
         }

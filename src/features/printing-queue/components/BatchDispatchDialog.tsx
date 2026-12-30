@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { getServiceabilityBulk, type CourierOption } from '@/lib/api/printingQueue';
 import { useCreateShipmentsBulk } from '../hooks/usePrintingQueue';
 import { ManualShipmentDialog } from '@/features/shipping/components/ManualShipmentDialog';
@@ -135,7 +136,7 @@ export function BatchDispatchDialog({ open, onOpenChange, orders, onSuccess }: B
                           onValueChange={(v) => setSelected((prev) => ({ ...prev, [order.order_id]: v ?? '' }))}
                         >
                           <SelectTrigger size="sm" className="w-full sm:w-60">
-                            <SelectValue placeholder="Courier" />
+                            <SelectValue>{selectLabel(Object.fromEntries((entry?.couriers ?? []).map((c) => [c.courier_id, c.name])), { placeholder: 'Courier', missing: 'Unknown courier' })}</SelectValue>
                           </SelectTrigger>
                           <SelectContent className="min-w-72">
                             {(entry?.couriers ?? []).map((c) => (

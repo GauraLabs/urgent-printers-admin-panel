@@ -11,6 +11,7 @@ import { Switch } from '@/components/ui/switch';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { cn } from '@/lib/utils/cn';
 import { useSaveCoupon } from '../hooks/useCoupons';
 import { couponSchema, getPercentTypoWarning, type CouponFormValues } from './couponSchema';
@@ -18,6 +19,8 @@ import { ScopePicker } from './ScopePicker';
 import { describeApiError } from '@/lib/api/validationErrors';
 import { ROUTES } from '@/lib/constants/routes';
 import type { Coupon, CouponTrigger } from '@/types';
+
+const DISCOUNT_TYPE_LABELS: Record<string, string> = { percentage: 'Percentage (%)', fixed: 'Fixed Amount (₹)' };
 
 // Empty optional number inputs → undefined (not NaN) so the schema above accepts them
 const optNum = (v: string) => v === '' ? undefined : Number(v);
@@ -147,10 +150,9 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
           <div>
             <label id={fid('discount_type-label')} className={labelCls}>Type *</label>
             <Select value={discountType} onValueChange={(v) => setValue('discount_type', (v ?? 'percentage') as 'percentage' | 'fixed', { shouldValidate: true })}>
-              <SelectTrigger className="w-full" aria-labelledby={fid('discount_type-label')}><SelectValue /></SelectTrigger>
+              <SelectTrigger className="w-full" aria-labelledby={fid('discount_type-label')}><SelectValue>{selectLabel(DISCOUNT_TYPE_LABELS)}</SelectValue></SelectTrigger>
               <SelectContent>
-                <SelectItem value="percentage">Percentage (%)</SelectItem>
-                <SelectItem value="fixed">Fixed Amount (₹)</SelectItem>
+                {Object.entries(DISCOUNT_TYPE_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>

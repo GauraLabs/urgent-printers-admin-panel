@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
@@ -31,6 +32,9 @@ import { formatDate } from '@/lib/utils/formatDate';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants/routes';
 import type { ProductSummary, ProductStatus, StockFilter, BulkDiscountAction } from '@/types';
+
+const STATUS_FILTER_LABELS: Record<string, string> = { active: 'Active', draft: 'Draft', archived: 'Archived' };
+const STOCK_FILTER_LABELS: Record<string, string> = { out: 'Out of stock', low: 'Low', in: 'In stock' };
 
 const DISCOUNT_CHIP = {
   scheduled: { label: 'Scheduled', variant: 'info' },
@@ -244,21 +248,17 @@ export function ProductsTable() {
           <div className="flex flex-wrap items-center gap-2">
             <SearchInput placeholder="Search products…" onChange={setSearch} className="w-52" />
             <Select value={filters.status ?? ''} onValueChange={(v) => setStatus(v ? v as ProductStatus : undefined)}>
-              <SelectTrigger size="sm" className="w-32" aria-label="Filter by status"><SelectValue placeholder="All statuses" /></SelectTrigger>
+              <SelectTrigger size="sm" className="w-32" aria-label="Filter by status"><SelectValue>{selectLabel(STATUS_FILTER_LABELS, { placeholder: 'All statuses' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All statuses</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="draft">Draft</SelectItem>
-                <SelectItem value="archived">Archived</SelectItem>
+                {Object.entries(STATUS_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={filters.stock ?? ''} onValueChange={(v) => setStock(v ? v as StockFilter : undefined)}>
-              <SelectTrigger size="sm" className="w-36" aria-label="Filter by stock"><SelectValue placeholder="All stock">{(v: string | null) => ({ out: 'Out of stock', low: 'Low', in: 'In stock' } as Record<string, string>)[v ?? ''] ?? 'All stock'}</SelectValue></SelectTrigger>
+              <SelectTrigger size="sm" className="w-36" aria-label="Filter by stock"><SelectValue>{selectLabel(STOCK_FILTER_LABELS, { placeholder: 'All stock' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All stock</SelectItem>
-                <SelectItem value="out">Out of stock</SelectItem>
-                <SelectItem value="low">Low</SelectItem>
-                <SelectItem value="in">In stock</SelectItem>
+                {Object.entries(STOCK_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
             {canManageProducts && (
@@ -267,7 +267,7 @@ export function ProductsTable() {
               </Button>
             )}
             <Select value={filters.category_id ?? ''} onValueChange={(v) => setCategory(v || undefined)}>
-              <SelectTrigger size="sm" className="w-48" aria-label="Filter by category"><SelectValue placeholder="All categories">{(v: string | null) => categoryOptions(categories ?? []).find((c) => c.id === v)?.label ?? 'All categories'}</SelectValue></SelectTrigger>
+              <SelectTrigger size="sm" className="w-48" aria-label="Filter by category"><SelectValue>{selectLabel(Object.fromEntries(categoryOptions(categories ?? []).map((c) => [c.id, c.label])), { placeholder: 'All categories', missing: categories ? 'Unknown category' : 'Loading…' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All categories</SelectItem>
                 {categoryOptions(categories ?? []).map((c) => <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>)}
