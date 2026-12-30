@@ -57,7 +57,7 @@ export function ConfirmDialog({
                 />
               </div>
             )}
-            <DialogTitle className="text-base">{title}</DialogTitle>
+            <DialogTitle className="min-w-0 text-base max-sm:pr-8">{title}</DialogTitle>
           </div>
         </DialogHeader>
         <DialogDescription className="text-sm text-[var(--text-secondary)] pl-13">

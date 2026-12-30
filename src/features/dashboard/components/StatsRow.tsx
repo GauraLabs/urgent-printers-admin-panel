@@ -27,7 +27,7 @@ function StatCard({ label, value, changePct, sparkline, sparkColor = '#3b82f6', 
       <div className="flex items-start justify-between gap-2">
         <div className="max-sm:min-w-0">
           <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide">{label}</p>
-          <p className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums max-sm:text-lg">{value}</p>
+          <p className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums max-sm:break-normal max-sm:text-lg max-[379px]:text-base">{value}</p>
           {note && <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">{note}</p>}
         </div>
         <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 max-sm:hidden', iconBg)}>

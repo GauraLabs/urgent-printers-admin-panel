@@ -96,8 +96,8 @@ export function ProductsTable() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <Link href={ROUTES.PRODUCT_DETAIL(p.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline truncate max-md:whitespace-normal max-md:line-clamp-2">
-                  {p.name}
+                <Link href={ROUTES.PRODUCT_DETAIL(p.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline truncate max-md:whitespace-normal">
+                  <span className="max-md:line-clamp-2">{p.name}</span>
                 </Link>
                 {p.is_featured && <Star className="h-3 w-3 text-yellow-500 fill-yellow-500 flex-shrink-0" />}
               </div>
