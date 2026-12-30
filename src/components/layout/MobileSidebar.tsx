@@ -26,7 +26,7 @@ export function MobileSidebar() {
       {/* Trigger — hamburger button rendered in header */}
       <button
         onClick={() => setOpen(true)}
-        className="lg:hidden p-2 rounded-md text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition-colors"
+        className="touch-target lg:hidden p-2 rounded-md text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition-colors"
         aria-label="Open navigation"
       >
         <Menu className="h-5 w-5" />
@@ -39,7 +39,7 @@ export function MobileSidebar() {
             <Logo variant="color" style={{ height: 22 }} />
             <p className="text-[10px] mt-0.5" style={{ color: 'var(--sidebar-text)' }}>Admin Panel</p>
           </div>
-          <SheetClose className="p-1.5 rounded-md text-[var(--sidebar-text)] hover:bg-[var(--sidebar-hover)] transition-colors">
+          <SheetClose aria-label="Close navigation" className="touch-target p-1.5 rounded-md text-[var(--sidebar-text)] hover:bg-[var(--sidebar-hover)] transition-colors">
             <X className="h-4 w-4" />
           </SheetClose>
         </div>
@@ -67,7 +67,7 @@ export function MobileSidebar() {
               aria-busy={isSigningOut}
               aria-label={isSigningOut ? 'Signing out' : 'Sign out'}
               title={isSigningOut ? 'Signing out' : 'Sign out'}
-              className="flex-shrink-0 p-1.5 rounded-md text-[var(--sidebar-text)] hover:text-red-400 hover:bg-[var(--sidebar-hover)] transition-colors disabled:cursor-wait"
+              className="touch-target flex-shrink-0 p-1.5 rounded-md text-[var(--sidebar-text)] hover:text-red-400 hover:bg-[var(--sidebar-hover)] transition-colors disabled:cursor-wait"
             >
               {isSigningOut
                 ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

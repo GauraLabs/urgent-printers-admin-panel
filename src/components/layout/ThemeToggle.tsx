@@ -14,7 +14,7 @@ export function ThemeToggle() {
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label="Toggle theme"
-      className="p-2 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+      className="touch-target p-2 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
     >
       {isDark ? <Sun className="h-[15px] w-[15px]" /> : <Moon className="h-[15px] w-[15px]" />}
     </button>

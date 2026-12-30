@@ -203,3 +203,55 @@ body {
 .tiptap h3 { font-size: 0.95rem; font-weight: 600; margin: 0.5rem 0 0.25rem; }
 .tiptap p { margin: 0.25rem 0; }
 .tiptap hr { border-color: var(--border); margin: 0.75rem 0; }
+
+/* ── Phones and touch ──────────────────────────────────────────────────────── */
+@media (pointer: coarse) {
+  /* Unlayered on purpose: iOS zooms the page on focusing a field under 16px. */
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+  select, textarea, [contenteditable='true'] { font-size: 16px; }
+
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  select { min-height: 40px; }
+
+  [data-slot='page-actions'] :is(a, button:not([role='switch'], [role='checkbox'])),
+  [data-slot='toolbar'] :is(a, button:not([role='switch'], [role='checkbox'])) { min-height: 40px; }
+
+  td[data-slot='table-cell'] a { padding-block: 8px; }
+}
+
+@media (max-width: 767px) {
+  /* Long emails, file names and URLs must wrap rather than widen the page. */
+  main { overflow-wrap: anywhere; }
+  /* In a table it would squeeze columns to one character; tables scroll instead. */
+  main table { overflow-wrap: normal; }
+
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody { display: block; }
+  .stack-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; padding-block: 0.5rem; }
+  .stack-table td { display: block; min-width: 0; padding-right: 0; }
+  .stack-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 0.25rem; color: var(--text-muted); font-weight: 500; }
+  .stack-table td input { max-width: 100%; }
+}
+
+/* In a layer so `hidden`, `lg:hidden` and friends still win. */
+@layer components {
+  @media (pointer: coarse) {
+    .touch-target { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+    .touch-target > svg { margin-inline: auto; }
+
+    /* For small controls that must keep their drawn size. */
+    .touch-hit { position: relative; }
+    .touch-hit::after { content: ''; position: absolute; inset: -12px; }
+  }
+}
+
+/* Edge shadows that appear only while a sideways-scrolling area has more to show. */
+@media (max-width: 1023px) {
+  .scroll-hint {
+    background:
+      linear-gradient(to right, var(--color-card) 50%, transparent) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--color-card) 50%, transparent) right / 32px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.25), transparent) left / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.25), transparent) right / 14px 100% no-repeat scroll;
+  }
+}

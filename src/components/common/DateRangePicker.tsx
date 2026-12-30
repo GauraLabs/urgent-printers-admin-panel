@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils/cn';
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import type { DateRange } from '@/types';
 
 interface DateRangePickerProps {
@@ -23,6 +24,7 @@ export function DateRangePicker({
   className,
 }: DateRangePickerProps) {
   const [open, setOpen] = useState(false);
+  const isNarrow = useIsNarrow();
 
   const label = value
     ? `${format(value.from, 'dd MMM yyyy')} – ${format(value.to, 'dd MMM yyyy')}`
@@ -32,7 +34,7 @@ export function DateRangePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         className={cn(
-          'inline-flex items-center gap-2 px-2.5 py-1 text-sm border border-[var(--border)] rounded-md bg-[var(--surface)] hover:bg-[var(--surface-secondary)] transition-colors justify-start text-left font-normal',
+          'inline-flex items-center gap-2 px-2.5 py-1 pointer-coarse:min-h-10 text-sm border border-[var(--border)] rounded-md bg-[var(--surface)] hover:bg-[var(--surface-secondary)] transition-colors justify-start text-left font-normal',
           !value && 'text-[var(--text-muted)]',
           className
         )}
@@ -40,7 +42,7 @@ export function DateRangePicker({
         <CalendarIcon className="h-4 w-4" />
         {label}
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="start">
+      <PopoverContent className="max-h-(--available-height) w-auto overflow-y-auto p-0" align="start">
         <Calendar
           mode="range"
           selected={value ? { from: value.from, to: value.to } : undefined}
@@ -50,7 +52,8 @@ export function DateRangePicker({
               setOpen(false);
             }
           }}
-          numberOfMonths={2}
+          numberOfMonths={isNarrow ? 1 : 2}
+          className="pointer-coarse:[--cell-size:--spacing(10)]"
           initialFocus
         />
         {value && (
