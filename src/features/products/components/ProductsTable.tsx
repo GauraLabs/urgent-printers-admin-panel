@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { useState } from 'react';
 import { type ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
@@ -51,6 +52,7 @@ export function DiscountChip({ product }: { product: ProductSummary }) {
 }
 
 export function ProductsTable() {
+  const isNarrow = useIsNarrow();
   const { query, filters, sorting, setSorting, setPage, setSearch, setStatus, setStock, setCategory } = useProducts();
   const { data: categories } = useCategories();
   const deleteMutation = useDeleteProduct();
@@ -80,7 +82,7 @@ export function ProductsTable() {
       cell: ({ row }) => {
         const p = row.original;
         return (
-          <div className="flex items-center gap-3 min-w-[200px]">
+          <div className="flex items-center gap-3 w-[62vw] max-w-[260px] md:w-auto md:max-w-none md:min-w-[200px]">
             <div className="w-9 h-9 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center flex-shrink-0 text-[var(--text-muted)]">
               {p.primary_image_url ? (
                 <img src={p.primary_image_url} alt={p.name} className="w-full h-full object-cover rounded-md" />
@@ -90,14 +92,20 @@ export function ProductsTable() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <Link href={ROUTES.PRODUCT_DETAIL(p.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline truncate">
+                <Link href={ROUTES.PRODUCT_DETAIL(p.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline truncate max-md:whitespace-normal max-md:line-clamp-2">
                   {p.name}
                 </Link>
                 {p.is_featured && <Star className="h-3 w-3 text-yellow-500 fill-yellow-500 flex-shrink-0" />}
               </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[11px] text-[var(--text-muted)] max-md:truncate">
                 {p.category_id ? (categoryPath(categories ?? [], p.category_id) || `Cat #${p.category_id}`) : '—'}
               </p>
+              {isNarrow && (
+                <div className="mt-1 flex items-center gap-2">
+                  <ProductStatusBadge status={p.status} />
+                  <span className="text-[11px] font-medium tabular-nums">{formatPrice(p.min_price)}</span>
+                </div>
+              )}
             </div>
           </div>
         );
@@ -169,7 +177,7 @@ export function ProductsTable() {
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label={`Actions for ${p.name}`}
-              className="p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
+              className="touch-target p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
             >
               <MoreHorizontal className="h-4 w-4 text-[var(--text-muted)]" />
             </DropdownMenuTrigger>

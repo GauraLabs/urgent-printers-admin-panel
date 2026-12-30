@@ -31,7 +31,7 @@ function DefaultToggle({ active, onClick, itemLabel }: { active: boolean; onClic
       title={active ? 'Default' : 'Set as default'}
       aria-label={`${active ? 'Default' : 'Set as default'}: ${itemLabel}`}
       className={cn(
-        'shrink-0 w-4 h-4 rounded-full border-2 transition-colors',
+        'touch-hit shrink-0 w-4 h-4 pointer-coarse:w-6 pointer-coarse:h-6 rounded-full border-2 transition-colors',
         active
           ? 'border-[var(--primary)] bg-[var(--primary)]'
           : 'border-[var(--border)] hover:border-[var(--primary)]'
@@ -58,7 +58,7 @@ function DynamicList({
     <div>
       <div className="flex items-center justify-between mb-2">
         <p className="text-xs font-semibold text-[var(--text-primary)]">{label}</p>
-        <Button type="button" variant="outline" size="sm" className="h-6 text-xs px-2" onClick={onAdd}>
+        <Button type="button" variant="outline" size="sm" className="h-6 pointer-coarse:h-9 text-xs px-2" onClick={onAdd}>
           <Plus className="h-3 w-3" /> {addLabel}
         </Button>
       </div>
@@ -71,7 +71,7 @@ function DynamicList({
               type="button"
               onClick={() => onRemove(i)}
               aria-label={`Remove ${itemLabel} ${i + 1}`}
-              className="text-[var(--text-muted)] hover:text-[var(--danger)] transition-colors shrink-0"
+              className="touch-target text-[var(--text-muted)] hover:text-[var(--danger)] transition-colors shrink-0"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -123,7 +123,7 @@ export function PrintSpecsSection({ form }: Props) {
         groupError={errors.sizes?.message}
       >
         {(i) => (
-          <div className="flex items-center gap-2 flex-1 flex-wrap">
+          <div className="flex min-w-0 items-center gap-2 flex-1 flex-wrap">
             <input {...register(`sizes.${i}.label`)} placeholder="e.g. A4 Portrait" aria-label={`Label for size ${i + 1}`} className={`${inputCls} flex-1 min-w-28`} />
             <input {...register(`sizes.${i}.width`,  { valueAsNumber: true })} placeholder="W" type="number" aria-label={`Width for size ${i + 1}`} className={`${inputCls} w-16`} />
             <span className="text-xs text-[var(--text-muted)] shrink-0">×</span>
@@ -137,7 +137,7 @@ export function PrintSpecsSection({ form }: Props) {
             <span className="text-[10px] text-[var(--text-muted)] shrink-0">×</span>
             <input {...register(`sizes.${i}.price_multiplier`, { valueAsNumber: true })} type="number" step="0.0001" min="0.01" max="100" aria-label={`Price multiplier for size ${i + 1}`} className={`${inputCls} w-16`} />
             <MultiplierLabel value={watchedSizes[i]?.price_multiplier ?? 1} />
-            <input type="checkbox" {...register(`sizes.${i}.is_active`)} title="Active" aria-label={`Active for size ${i + 1}`} className="h-3.5 w-3.5 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
+            <input type="checkbox" {...register(`sizes.${i}.is_active`)} title="Active" aria-label={`Active for size ${i + 1}`} className="h-3.5 w-3.5 pointer-coarse:h-6 pointer-coarse:w-6 pointer-coarse:mx-1 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
             <DefaultToggle active={!!watchedSizes[i]?.is_default} onClick={() => setDefault('sizes', i)} itemLabel={`size ${i + 1}`} />
           </div>
         )}
@@ -154,13 +154,13 @@ export function PrintSpecsSection({ form }: Props) {
         groupError={errors.paper_types?.message}
       >
         {(i) => (
-          <div className="flex items-center gap-2 flex-1 flex-wrap">
+          <div className="flex min-w-0 items-center gap-2 flex-1 flex-wrap">
             <input {...register(`paper_types.${i}.label`)} placeholder="350 GSM Art Board" aria-label={`Label for paper type ${i + 1}`} className={`${inputCls} flex-1`} />
             <input {...register(`paper_types.${i}.gsm`, { valueAsNumber: true })} placeholder="GSM" type="number" aria-label={`GSM for paper type ${i + 1}`} className={`${inputCls} w-20`} />
             <span className="text-[10px] text-[var(--text-muted)] shrink-0">×</span>
             <input {...register(`paper_types.${i}.price_multiplier`, { valueAsNumber: true })} type="number" step="0.0001" min="0.01" max="100" aria-label={`Price multiplier for paper type ${i + 1}`} className={`${inputCls} w-16`} />
             <MultiplierLabel value={watchedPapers[i]?.price_multiplier ?? 1} />
-            <input type="checkbox" {...register(`paper_types.${i}.is_active`)} title="Active" aria-label={`Active for paper type ${i + 1}`} className="h-3.5 w-3.5 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
+            <input type="checkbox" {...register(`paper_types.${i}.is_active`)} title="Active" aria-label={`Active for paper type ${i + 1}`} className="h-3.5 w-3.5 pointer-coarse:h-6 pointer-coarse:w-6 pointer-coarse:mx-1 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
             <DefaultToggle active={!!watchedPapers[i]?.is_default} onClick={() => setDefault('paper_types', i)} itemLabel={`paper type ${i + 1}`} />
           </div>
         )}
@@ -177,12 +177,12 @@ export function PrintSpecsSection({ form }: Props) {
         groupError={errors.finishes?.message}
       >
         {(i) => (
-          <div className="flex items-center gap-2 flex-1 flex-wrap">
+          <div className="flex min-w-0 items-center gap-2 flex-1 flex-wrap">
             <input {...register(`finishes.${i}.label`)} placeholder="Matte Lamination" aria-label={`Label for finish ${i + 1}`} className={`${inputCls} flex-1`} />
             <span className="text-[10px] text-[var(--text-muted)] shrink-0">×</span>
             <input {...register(`finishes.${i}.price_multiplier`, { valueAsNumber: true })} type="number" step="0.0001" min="0.01" max="100" aria-label={`Price multiplier for finish ${i + 1}`} className={`${inputCls} w-16`} />
             <MultiplierLabel value={watchedFinishes[i]?.price_multiplier ?? 1} />
-            <input type="checkbox" {...register(`finishes.${i}.is_active`)} title="Active" aria-label={`Active for finish ${i + 1}`} className="h-3.5 w-3.5 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
+            <input type="checkbox" {...register(`finishes.${i}.is_active`)} title="Active" aria-label={`Active for finish ${i + 1}`} className="h-3.5 w-3.5 pointer-coarse:h-6 pointer-coarse:w-6 pointer-coarse:mx-1 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
             <DefaultToggle active={!!watchedFinishes[i]?.is_default} onClick={() => setDefault('finishes', i)} itemLabel={`finish ${i + 1}`} />
           </div>
         )}
@@ -201,12 +201,12 @@ export function PrintSpecsSection({ form }: Props) {
           addLabel="Add Side"
         >
           {(i) => (
-            <div className="flex items-center gap-2 flex-1">
+            <div className="flex min-w-0 items-center gap-2 flex-1 flex-wrap">
               <input {...register(`sides_options.${i}.label`)} placeholder="e.g. Single Sided" aria-label={`Label for sides option ${i + 1}`} className={`${inputCls} flex-1`} />
               <span className="text-[10px] text-[var(--text-muted)] shrink-0">×</span>
               <input {...register(`sides_options.${i}.price_multiplier`, { valueAsNumber: true })} type="number" step="0.0001" min="0.01" max="100" aria-label={`Price multiplier for sides option ${i + 1}`} className={`${inputCls} w-16`} />
               <MultiplierLabel value={watchedSides[i]?.price_multiplier ?? 1} />
-              <input type="checkbox" {...register(`sides_options.${i}.is_active`)} title="Active" aria-label={`Active for sides option ${i + 1}`} className="h-3.5 w-3.5 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
+              <input type="checkbox" {...register(`sides_options.${i}.is_active`)} title="Active" aria-label={`Active for sides option ${i + 1}`} className="h-3.5 w-3.5 pointer-coarse:h-6 pointer-coarse:w-6 pointer-coarse:mx-1 rounded shrink-0 cursor-pointer accent-[var(--primary)]" />
               <DefaultToggle active={!!watchedSides[i]?.is_default} onClick={() => setDefault('sides_options', i)} itemLabel={`sides option ${i + 1}`} />
             </div>
           )}
@@ -218,7 +218,7 @@ export function PrintSpecsSection({ form }: Props) {
           .map((o) => (
             <button key={o} type="button"
               onClick={() => addSide({ label: o, is_active: true, is_default: watchedSides.length === 0, price_multiplier: o === 'Single Sided' ? 1.0 : 1.35 })}
-              className="text-xs px-2 py-1 border border-dashed border-[var(--border)] rounded text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors mr-2">
+              className="text-xs px-2 py-1 pointer-coarse:min-h-10 border border-dashed border-[var(--border)] rounded text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors mr-2">
               + {o}
             </button>
           ))}

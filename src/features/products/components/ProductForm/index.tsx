@@ -455,7 +455,7 @@ export function ProductForm({ product }: ProductFormProps) {
                     href={previewHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-full px-3 py-1.5 text-xs border border-[var(--border)] rounded-md text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition-colors"
+                    className="flex items-center justify-center w-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs border border-[var(--border)] rounded-md text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition-colors"
                   >
                     Preview ↗
                   </a>
@@ -470,7 +470,7 @@ export function ProductForm({ product }: ProductFormProps) {
                 <button
                   type="button"
                   onClick={() => setDeleteOpen(true)}
-                  className="flex items-center justify-center gap-1.5 w-full px-3 py-1.5 text-xs text-[var(--danger)] hover:bg-[var(--danger-bg)] rounded-md transition-colors"
+                  className="flex items-center justify-center gap-1.5 w-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs text-[var(--danger)] hover:bg-[var(--danger-bg)] rounded-md transition-colors"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Delete Product
                 </button>
