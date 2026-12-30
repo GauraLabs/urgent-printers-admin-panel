@@ -91,7 +91,7 @@ export function BannerForm({ banner, onSubmit, onCancel, isLoading }: BannerForm
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Title *</label>
           <input {...register('title')} className={cls.input} placeholder="Premium Business Cards" />
@@ -148,7 +148,7 @@ export function BannerForm({ banner, onSubmit, onCancel, isLoading }: BannerForm
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Link URL</label>
           <LinkUrlPicker
@@ -163,7 +163,7 @@ export function BannerForm({ banner, onSubmit, onCancel, isLoading }: BannerForm
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Valid From</label>
           <input {...register('valid_from')} type="date" className={cls.input} />

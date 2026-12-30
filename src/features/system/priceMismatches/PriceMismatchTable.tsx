@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils/cn';
 import { formatIst } from '@/lib/utils/istDate';
@@ -21,6 +22,13 @@ import { CauseBadge } from './CauseBadge';
 import { CAUSE_META, STAGE_LABEL } from './causes';
 import { diffClass, diffLabel, formatMoney, formatSignedMoney } from './format';
 import { PriceMismatchDrawer } from './PriceMismatchDrawer';
+
+const CAUSE_FILTER_LABELS: Record<string, string> = {
+  all: 'All causes',
+  ...Object.fromEntries(MISMATCH_CAUSES.map((c) => [c, CAUSE_META[c].label])),
+};
+const STAGE_FILTER_LABELS: Record<string, string> = { all: 'All stages', preview: 'Preview', order_create: 'Order create' };
+const RESOLVED_FILTER_LABELS: Record<string, string> = { unresolved: 'Unresolved', resolved: 'Resolved', all: 'All' };
 
 export function PriceMismatchTable() {
   const [filters, setFilters] = useState<PriceMismatchFilters>(DEFAULT_PRICE_MISMATCH_FILTERS);
@@ -40,32 +48,27 @@ export function PriceMismatchTable() {
         <div className="space-y-1">
           <span className="text-[11px] text-muted-foreground">Cause</span>
           <Select value={filters.cause} onValueChange={(v) => update({ cause: (v ?? 'all') as PriceMismatchFilters['cause'] })}>
-            <SelectTrigger size="sm" className="w-44" aria-label="Cause filter"><SelectValue /></SelectTrigger>
+            <SelectTrigger size="sm" className="w-44" aria-label="Cause filter"><SelectValue>{selectLabel(CAUSE_FILTER_LABELS)}</SelectValue></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All causes</SelectItem>
-              {MISMATCH_CAUSES.map((c) => <SelectItem key={c} value={c}>{CAUSE_META[c].label}</SelectItem>)}
+              {Object.entries(CAUSE_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-1">
           <span className="text-[11px] text-muted-foreground">Stage</span>
           <Select value={filters.stage} onValueChange={(v) => update({ stage: (v ?? 'all') as PriceMismatchFilters['stage'] })}>
-            <SelectTrigger size="sm" className="w-36" aria-label="Stage filter"><SelectValue /></SelectTrigger>
+            <SelectTrigger size="sm" className="w-36" aria-label="Stage filter"><SelectValue>{selectLabel(STAGE_FILTER_LABELS)}</SelectValue></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All stages</SelectItem>
-              <SelectItem value="preview">Preview</SelectItem>
-              <SelectItem value="order_create">Order create</SelectItem>
+              {Object.entries(STAGE_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-1">
           <span className="text-[11px] text-muted-foreground">Status</span>
           <Select value={filters.resolved} onValueChange={(v) => update({ resolved: (v ?? 'all') as PriceMismatchFilters['resolved'] })}>
-            <SelectTrigger size="sm" className="w-36" aria-label="Status filter"><SelectValue /></SelectTrigger>
+            <SelectTrigger size="sm" className="w-36" aria-label="Status filter"><SelectValue>{selectLabel(RESOLVED_FILTER_LABELS)}</SelectValue></SelectTrigger>
             <SelectContent>
-              <SelectItem value="unresolved">Unresolved</SelectItem>
-              <SelectItem value="resolved">Resolved</SelectItem>
-              <SelectItem value="all">All</SelectItem>
+              {Object.entries(RESOLVED_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
@@ -79,7 +82,7 @@ export function PriceMismatchTable() {
         </div>
       </div>
 
-      <div className={cn('rounded-lg border bg-card overflow-x-auto', isFetching && 'opacity-80')}>
+      <div className={cn('scroll-hint rounded-lg border bg-card overflow-x-auto', isFetching && 'opacity-80')}>
         <Table>
           <TableHeader>
             <TableRow>

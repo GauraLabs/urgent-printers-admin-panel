@@ -236,28 +236,28 @@ export function DispatchOrderClient({ orderId }: { orderId: string }) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
                 <label className={cls.label}>Weight (kg)</label>
-                <input type="number" step="0.01" min="0.01" {...packageForm.register('weight_kg', { valueAsNumber: true })} className={cls.input} />
+                <input type="number" step="0.01" min="0.01" {...packageForm.register('weight_kg', { valueAsNumber: true })} aria-label="Weight (kg)" className={cls.input} />
                 {packageForm.formState.errors.weight_kg && (
                   <p className={cls.err}>{packageForm.formState.errors.weight_kg.message}</p>
                 )}
               </div>
               <div>
                 <label className={cls.label}>Length (cm)</label>
-                <input type="number" step="0.1" min="0.1" {...packageForm.register('length_cm', { valueAsNumber: true })} className={cls.input} />
+                <input type="number" step="0.1" min="0.1" {...packageForm.register('length_cm', { valueAsNumber: true })} aria-label="Length (cm)" className={cls.input} />
                 {packageForm.formState.errors.length_cm && (
                   <p className={cls.err}>{packageForm.formState.errors.length_cm.message}</p>
                 )}
               </div>
               <div>
                 <label className={cls.label}>Width (cm)</label>
-                <input type="number" step="0.1" min="0.1" {...packageForm.register('breadth_cm', { valueAsNumber: true })} className={cls.input} />
+                <input type="number" step="0.1" min="0.1" {...packageForm.register('breadth_cm', { valueAsNumber: true })} aria-label="Width (cm)" className={cls.input} />
                 {packageForm.formState.errors.breadth_cm && (
                   <p className={cls.err}>{packageForm.formState.errors.breadth_cm.message}</p>
                 )}
               </div>
               <div>
                 <label className={cls.label}>Height (cm)</label>
-                <input type="number" step="0.1" min="0.1" {...packageForm.register('height_cm', { valueAsNumber: true })} className={cls.input} />
+                <input type="number" step="0.1" min="0.1" {...packageForm.register('height_cm', { valueAsNumber: true })} aria-label="Height (cm)" className={cls.input} />
                 {packageForm.formState.errors.height_cm && (
                   <p className={cls.err}>{packageForm.formState.errors.height_cm.message}</p>
                 )}
@@ -273,22 +273,22 @@ export function DispatchOrderClient({ orderId }: { orderId: string }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={cls.label}>Name</label>
-                <input type="text" {...addressForm.register('name')} className={cls.input} />
+                <input type="text" {...addressForm.register('name')} aria-label="Name" className={cls.input} />
                 {addressForm.formState.errors.name && <p className={cls.err}>{addressForm.formState.errors.name.message}</p>}
               </div>
               <div>
                 <label className={cls.label}>Phone</label>
-                <input type="text" {...addressForm.register('phone')} className={cls.input} />
+                <input type="text" {...addressForm.register('phone')} aria-label="Phone" className={cls.input} />
                 {addressForm.formState.errors.phone && <p className={cls.err}>{addressForm.formState.errors.phone.message}</p>}
               </div>
               <div className="sm:col-span-2">
                 <label className={cls.label}>Email</label>
-                <input type="email" {...addressForm.register('email')} className={cls.input} />
+                <input type="email" {...addressForm.register('email')} aria-label="Email" className={cls.input} />
                 {addressForm.formState.errors.email && <p className={cls.err}>{addressForm.formState.errors.email.message}</p>}
               </div>
               <div className="sm:col-span-2">
                 <label className={cls.label}>Address Line 1</label>
-                <input type="text" {...addressForm.register('address_line1')} className={cls.input} />
+                <input type="text" {...addressForm.register('address_line1')} aria-label="Address line1" className={cls.input} />
                 {addressForm.formState.errors.address_line1 && (
                   <p className={cls.err}>{addressForm.formState.errors.address_line1.message}</p>
                 )}
@@ -297,26 +297,26 @@ export function DispatchOrderClient({ orderId }: { orderId: string }) {
                 <label className={cls.label}>
                   Address Line 2 <span className="text-[var(--text-muted)] font-normal">(optional)</span>
                 </label>
-                <input type="text" {...addressForm.register('address_line2')} className={cls.input} />
+                <input type="text" {...addressForm.register('address_line2')} aria-label="Address line2" className={cls.input} />
               </div>
               <div>
                 <label className={cls.label}>City</label>
-                <input type="text" {...addressForm.register('city')} className={cls.input} />
+                <input type="text" {...addressForm.register('city')} aria-label="City" className={cls.input} />
                 {addressForm.formState.errors.city && <p className={cls.err}>{addressForm.formState.errors.city.message}</p>}
               </div>
               <div>
                 <label className={cls.label}>State</label>
-                <input type="text" {...addressForm.register('state')} className={cls.input} />
+                <input type="text" {...addressForm.register('state')} aria-label="State" className={cls.input} />
                 {addressForm.formState.errors.state && <p className={cls.err}>{addressForm.formState.errors.state.message}</p>}
               </div>
               <div>
                 <label className={cls.label}>Pincode</label>
-                <input type="text" inputMode="numeric" maxLength={6} {...addressForm.register('pincode')} className={cls.input} />
+                <input type="text" inputMode="numeric" maxLength={6} {...addressForm.register('pincode')} aria-label="Pincode" className={cls.input} />
                 {addressForm.formState.errors.pincode && <p className={cls.err}>{addressForm.formState.errors.pincode.message}</p>}
               </div>
               <div>
                 <label className={cls.label}>Country</label>
-                <input type="text" {...addressForm.register('country')} className={cls.input} />
+                <input type="text" {...addressForm.register('country')} aria-label="Country" className={cls.input} />
                 {addressForm.formState.errors.country && <p className={cls.err}>{addressForm.formState.errors.country.message}</p>}
               </div>
             </div>

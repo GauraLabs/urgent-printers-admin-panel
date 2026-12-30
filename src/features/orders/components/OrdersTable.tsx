@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { useState } from 'react';
 import { type ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
@@ -23,6 +24,7 @@ import type { Order, OrderStatus } from '@/types';
 import { toast } from 'sonner';
 
 export function OrdersTable() {
+  const isNarrow = useIsNarrow();
   const { query, filters, setPage, setSearch, setStatus, setTurnaround, setDateRange, setNeedsManualUpdate, sorting, setSorting } = useOrders();
   const cancelMutation = useCancelOrder();
 
@@ -57,12 +59,21 @@ export function OrdersTable() {
       header: 'Order',
       enableSorting: true,
       cell: ({ row }) => (
-        <Link
-          href={ROUTES.ORDER_DETAIL(row.original.id)}
-          className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline"
-        >
-          {row.original.order_number}
-        </Link>
+        <div>
+          <Link
+            href={ROUTES.ORDER_DETAIL(row.original.id)}
+            className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline"
+          >
+            {row.original.order_number}
+          </Link>
+          {isNarrow && (
+            <div className="mt-1 flex flex-col items-start gap-1">
+              <span className="max-w-[44vw] truncate text-xs font-medium">{row.original.customer_name ?? '—'}</span>
+              <StatusBadge status={row.original.status as OrderStatus} />
+              <span className="text-xs font-semibold tabular-nums">{formatPrice(row.original.total_amount)}</span>
+            </div>
+          )}
+        </div>
       ),
     },
     {
@@ -71,7 +82,7 @@ export function OrdersTable() {
       header: 'Customer',
       enableSorting: true,
       cell: ({ row }) => (
-        <div>
+        <div className="max-md:max-w-[44vw] max-md:[&>p]:truncate">
           <p className="text-xs font-medium text-[var(--text-primary)]">{row.original.customer_name ?? '—'}</p>
           <p className="text-[11px] text-[var(--text-muted)]">{row.original.customer_email ?? '—'}</p>
         </div>
@@ -128,7 +139,7 @@ export function OrdersTable() {
         const order = row.original;
         return (
           <DropdownMenu>
-            <DropdownMenuTrigger className="p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors">
+            <DropdownMenuTrigger aria-label={`Actions for ${order.order_number}`} className="touch-target p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors">
               <MoreHorizontal className="h-4 w-4 text-[var(--text-muted)]" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

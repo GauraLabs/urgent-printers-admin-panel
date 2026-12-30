@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { useState } from 'react';
 import { type ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
@@ -30,6 +32,9 @@ import { formatDate } from '@/lib/utils/formatDate';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants/routes';
 import type { ProductSummary, ProductStatus, StockFilter, BulkDiscountAction } from '@/types';
+
+const STATUS_FILTER_LABELS: Record<string, string> = { active: 'Active', draft: 'Draft', archived: 'Archived' };
+const STOCK_FILTER_LABELS: Record<string, string> = { out: 'Out of stock', low: 'Low', in: 'In stock' };
 
 const DISCOUNT_CHIP = {
   scheduled: { label: 'Scheduled', variant: 'info' },
@@ -51,6 +56,7 @@ export function DiscountChip({ product }: { product: ProductSummary }) {
 }
 
 export function ProductsTable() {
+  const isNarrow = useIsNarrow();
   const { query, filters, sorting, setSorting, setPage, setSearch, setStatus, setStock, setCategory } = useProducts();
   const { data: categories } = useCategories();
   const deleteMutation = useDeleteProduct();
@@ -80,7 +86,7 @@ export function ProductsTable() {
       cell: ({ row }) => {
         const p = row.original;
         return (
-          <div className="flex items-center gap-3 min-w-[200px]">
+          <div className="flex items-center gap-3 w-[62vw] max-w-[260px] md:w-auto md:max-w-none md:min-w-[200px]">
             <div className="w-9 h-9 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center flex-shrink-0 text-[var(--text-muted)]">
               {p.primary_image_url ? (
                 <img src={p.primary_image_url} alt={p.name} className="w-full h-full object-cover rounded-md" />
@@ -90,14 +96,20 @@ export function ProductsTable() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <Link href={ROUTES.PRODUCT_DETAIL(p.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline truncate">
-                  {p.name}
+                <Link href={ROUTES.PRODUCT_DETAIL(p.id)} className="text-xs font-semibold text-[var(--text-primary)] hover:underline truncate max-md:whitespace-normal">
+                  <span className="max-md:line-clamp-2">{p.name}</span>
                 </Link>
                 {p.is_featured && <Star className="h-3 w-3 text-yellow-500 fill-yellow-500 flex-shrink-0" />}
               </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[11px] text-[var(--text-muted)] max-md:truncate">
                 {p.category_id ? (categoryPath(categories ?? [], p.category_id) || `Cat #${p.category_id}`) : '—'}
               </p>
+              {isNarrow && (
+                <div className="mt-1 flex items-center gap-2">
+                  <ProductStatusBadge status={p.status} />
+                  <span className="text-[11px] font-medium tabular-nums">{formatPrice(p.min_price)}</span>
+                </div>
+              )}
             </div>
           </div>
         );
@@ -169,7 +181,7 @@ export function ProductsTable() {
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label={`Actions for ${p.name}`}
-              className="p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
+              className="touch-target p-1.5 rounded-md hover:bg-[var(--surface-secondary)] transition-colors"
             >
               <MoreHorizontal className="h-4 w-4 text-[var(--text-muted)]" />
             </DropdownMenuTrigger>
@@ -236,21 +248,17 @@ export function ProductsTable() {
           <div className="flex flex-wrap items-center gap-2">
             <SearchInput placeholder="Search products…" onChange={setSearch} className="w-52" />
             <Select value={filters.status ?? ''} onValueChange={(v) => setStatus(v ? v as ProductStatus : undefined)}>
-              <SelectTrigger size="sm" className="w-32" aria-label="Filter by status"><SelectValue placeholder="All statuses" /></SelectTrigger>
+              <SelectTrigger size="sm" className="w-32" aria-label="Filter by status"><SelectValue>{selectLabel(STATUS_FILTER_LABELS, { placeholder: 'All statuses' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All statuses</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="draft">Draft</SelectItem>
-                <SelectItem value="archived">Archived</SelectItem>
+                {Object.entries(STATUS_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={filters.stock ?? ''} onValueChange={(v) => setStock(v ? v as StockFilter : undefined)}>
-              <SelectTrigger size="sm" className="w-36" aria-label="Filter by stock"><SelectValue placeholder="All stock">{(v: string | null) => ({ out: 'Out of stock', low: 'Low', in: 'In stock' } as Record<string, string>)[v ?? ''] ?? 'All stock'}</SelectValue></SelectTrigger>
+              <SelectTrigger size="sm" className="w-36" aria-label="Filter by stock"><SelectValue>{selectLabel(STOCK_FILTER_LABELS, { placeholder: 'All stock' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All stock</SelectItem>
-                <SelectItem value="out">Out of stock</SelectItem>
-                <SelectItem value="low">Low</SelectItem>
-                <SelectItem value="in">In stock</SelectItem>
+                {Object.entries(STOCK_FILTER_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
             {canManageProducts && (
@@ -259,7 +267,7 @@ export function ProductsTable() {
               </Button>
             )}
             <Select value={filters.category_id ?? ''} onValueChange={(v) => setCategory(v || undefined)}>
-              <SelectTrigger size="sm" className="w-48" aria-label="Filter by category"><SelectValue placeholder="All categories">{(v: string | null) => categoryOptions(categories ?? []).find((c) => c.id === v)?.label ?? 'All categories'}</SelectValue></SelectTrigger>
+              <SelectTrigger size="sm" className="w-48" aria-label="Filter by category"><SelectValue>{selectLabel(Object.fromEntries(categoryOptions(categories ?? []).map((c) => [c.id, c.label])), { placeholder: 'All categories', missing: categories ? 'Unknown category' : 'Loading…' })}</SelectValue></SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All categories</SelectItem>
                 {categoryOptions(categories ?? []).map((c) => <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>)}

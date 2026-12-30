@@ -181,9 +181,9 @@ export function ThreadPanel({ conversationId, draft, onDraftChange, pendingSends
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-1">
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-b border-border px-3 py-2">
           {backButton}
-          <div className="min-w-0 flex-1">
+          <div className="min-w-32 flex-1">
             <p className="truncate text-[13px] font-semibold text-foreground">{conversation.display_name}</p>
             <p className="truncate text-[11px] text-muted-foreground">
               {conversation.status === 'bot'

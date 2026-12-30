@@ -11,6 +11,7 @@ import { Switch } from '@/components/ui/switch';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { PermissionEditor } from './PermissionEditor';
 import { useCreateStaff, useUpdateStaff } from '../hooks/useStaff';
 import { ROLE_LABELS, ALL_ROLES } from '@/lib/constants/roles';
@@ -113,7 +114,7 @@ export function StaffForm({ member, onSuccess, onCancel }: StaffFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {/* Basic fields */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Full Name *</label>
           <input {...register('name')} className={cls.input} placeholder="Raj Kumar" />
@@ -132,11 +133,11 @@ export function StaffForm({ member, onSuccess, onCancel }: StaffFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={cls.label}>Role *</label>
           <Select value={role} onValueChange={handleRoleChange}>
-            <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full"><SelectValue>{selectLabel(ROLE_LABELS)}</SelectValue></SelectTrigger>
             <SelectContent>
               {ALL_ROLES.map((r) => <SelectItem key={r} value={r}>{ROLE_LABELS[r]}</SelectItem>)}
             </SelectContent>

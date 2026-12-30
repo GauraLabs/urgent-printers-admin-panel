@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { AlertTriangle } from 'lucide-react';
 import { useCreateRefund } from '../hooks/useOrders';
 import { formatPrice } from '@/lib/utils/formatPrice';
@@ -26,6 +27,8 @@ const REASONS: { value: RefundReason; label: string }[] = [
   { value: 'damaged', label: 'Damaged in Transit' },
   { value: 'other', label: 'Other' },
 ];
+
+const REASON_LABELS = Object.fromEntries(REASONS.map((r) => [r.value, r.label]));
 
 const NOTES_MAX = 500;
 
@@ -143,7 +146,7 @@ export function RefundDialog({ open, onOpenChange, orderId, orderNumber, maxAmou
             <label className="block text-xs font-medium text-[var(--text-primary)] mb-1.5">Reason</label>
             <Select value={reason} onValueChange={(v) => setValue('reason', v ?? '', { shouldValidate: true })}>
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select reason" />
+                <SelectValue>{selectLabel(REASON_LABELS, { placeholder: 'Select reason' })}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {REASONS.map((r) => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}

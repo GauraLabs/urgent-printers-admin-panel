@@ -90,7 +90,7 @@ function TestimonialFormInline({ testimonial, onSave, onCancel, isLoading }: {
 
   return (
     <form onSubmit={handleSubmit(onSave)} className="space-y-3 p-4 bg-[var(--surface)] border border-[var(--border)] rounded-xl">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className={cls.label}>Customer Name *</label>
           <input {...register('customer_name')} className={cls.input} placeholder="Rahul Sharma" />
@@ -196,7 +196,7 @@ export function TestimonialsManager() {
         editing !== 'new' && editing && editing.id === t.id && canManageContent ? (
           <TestimonialFormInline key={t.id} testimonial={t} onSave={handleSave} onCancel={() => setEditing(null)} isLoading={update.isPending} />
         ) : (
-          <div key={t.id} className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 flex items-start gap-4">
+          <div key={t.id} className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 flex items-start gap-4 max-sm:gap-2 max-sm:p-3">
             <div className="w-10 h-10 rounded-full bg-[var(--sidebar-active)] flex items-center justify-center text-sm font-bold text-white flex-shrink-0 overflow-hidden">
               {t.avatar_url ? (
                 <img src={t.avatar_url} alt={t.customer_name} className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
@@ -205,7 +205,7 @@ export function TestimonialsManager() {
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex max-sm:flex-wrap items-center gap-x-2 gap-y-1 mb-1">
                 <p className="text-sm font-semibold text-[var(--text-primary)]">{t.customer_name}</p>
                 {t.customer_title && <p className="text-xs text-[var(--text-muted)]">· {t.customer_title}</p>}
                 <div className="flex gap-0.5 ml-1">
@@ -218,11 +218,11 @@ export function TestimonialsManager() {
               <p className="text-xs text-[var(--text-secondary)] line-clamp-2">{t.content}</p>
             </div>
             {canManageContent && (
-              <div className="flex gap-1 flex-shrink-0">
-                <button onClick={() => setEditing(t)} className="p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
+              <div className="flex gap-1 flex-shrink-0 max-sm:flex-col">
+                <button aria-label={`Edit testimonial from ${t.customer_name}`} onClick={() => setEditing(t)} className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors">
                   <Pencil className="h-4 w-4" />
                 </button>
-                <button onClick={() => setDeleteTarget(t)} className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors">
+                <button aria-label={`Delete testimonial from ${t.customer_name}`} onClick={() => setDeleteTarget(t)} className="touch-target p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] transition-colors">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>

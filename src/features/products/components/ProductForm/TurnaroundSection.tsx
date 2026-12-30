@@ -48,7 +48,7 @@ export function TurnaroundSection({ form }: Props) {
         return (
           <div
             key={key}
-            className={`flex items-center gap-4 p-3 rounded-lg border transition-colors ${
+            className={`flex flex-wrap items-center gap-x-4 gap-y-2 p-3 rounded-lg border transition-colors ${
               isActive ? 'bg-muted/30 border-border' : 'bg-muted/10 border-border/40 opacity-60'
             }`}
           >

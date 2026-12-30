@@ -193,7 +193,7 @@ export function SidebarNav({ collapsed, onNavigate }: SidebarNavProps) {
                         onClick={onNavigate}
                         title={collapsed ? item.label : undefined}
                         className={cn(
-                          'relative flex items-center gap-2.5 px-2.5 py-[7px] rounded-md text-[12.5px] font-medium transition-colors duration-150',
+                          'relative flex items-center gap-2.5 px-2.5 py-[7px] pointer-coarse:py-2.5 rounded-md text-[12.5px] font-medium transition-colors duration-150',
                           collapsed && 'justify-center px-2'
                         )}
                         style={active ? {

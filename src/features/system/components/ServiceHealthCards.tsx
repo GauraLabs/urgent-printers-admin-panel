@@ -109,7 +109,8 @@ function ServiceCard({
               onClick={handleForceCheck}
               disabled={isChecking}
               title={`Re-check ${service.display_name}`}
-              className="text-muted-foreground hover:text-foreground disabled:opacity-50 transition-colors"
+              aria-label={`Re-check ${service.display_name}`}
+              className="touch-hit text-muted-foreground hover:text-foreground disabled:opacity-50 transition-colors"
             >
               <RefreshCw className={cn('h-3 w-3', isChecking && 'animate-spin')} />
             </button>
@@ -191,7 +192,7 @@ export function ServiceHealthCards({ onRefresh, isFetching }: { onRefresh: () =>
         <button
           onClick={onRefresh}
           disabled={isFetching}
-          className="flex items-center gap-1.5 text-[12px] px-3 py-1.5 border border-border rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-50 ml-auto"
+          className="flex items-center gap-1.5 pointer-coarse:min-h-10 text-[12px] px-3 py-1.5 border border-border rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-50 ml-auto"
         >
           <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} />
           Refresh

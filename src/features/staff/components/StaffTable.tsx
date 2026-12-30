@@ -68,8 +68,8 @@ export function StaffTable() {
             <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center text-[11px] font-bold text-primary flex-shrink-0">
               {initials}
             </div>
-            <div>
-              <div className="flex items-center gap-1.5">
+            <div className="min-w-0 max-md:max-w-[52vw] max-md:[&>p]:truncate">
+              <div className="flex items-center gap-1.5 max-md:[&>p]:truncate">
                 <p className="text-[13px] font-semibold text-foreground">{m.name}</p>
                 {isYou && (
                   <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">
@@ -136,7 +136,7 @@ export function StaffTable() {
         const isYou = currentUser?.id === m.id;
         return (
           <DropdownMenu>
-            <DropdownMenuTrigger className="p-1.5 rounded-md hover:bg-muted transition-colors">
+            <DropdownMenuTrigger aria-label={`Actions for ${m.name}`} className="touch-target p-1.5 rounded-md hover:bg-muted transition-colors">
               <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

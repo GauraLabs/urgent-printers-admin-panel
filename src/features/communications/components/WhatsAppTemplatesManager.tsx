@@ -249,7 +249,8 @@ export function WhatsAppTemplatesManager() {
                   setShowCreate(false);
                   setConfirmDelete(null);
                 }}
-                className="p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+                aria-label={`Edit ${tmpl.name}`}
+                className="touch-target p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -258,13 +259,13 @@ export function WhatsAppTemplatesManager() {
                   <button
                     onClick={() => handleDelete(tmpl.id)}
                     disabled={deleteMutation.isPending}
-                    className="px-2 py-1 text-[11px] rounded bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer disabled:opacity-50"
+                    className="touch-target px-2 py-1 text-[11px] rounded bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     Confirm
                   </button>
                   <button
                     onClick={() => setConfirmDelete(null)}
-                    className="px-2 py-1 text-[11px] rounded border border-border text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
+                    className="touch-target px-2 py-1 text-[11px] rounded border border-border text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -272,7 +273,8 @@ export function WhatsAppTemplatesManager() {
               ) : (
                 <button
                   onClick={() => setConfirmDelete(tmpl.id)}
-                  className="p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-destructive transition-colors cursor-pointer"
+                  aria-label={`Delete ${tmpl.name}`}
+                  className="touch-target p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-destructive transition-colors cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

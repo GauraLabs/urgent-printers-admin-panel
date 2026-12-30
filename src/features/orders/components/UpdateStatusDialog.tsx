@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { selectLabel } from '@/lib/utils/selectLabel';
 import { useUpdateOrderStatus } from '../hooks/useOrders';
 import { describeStatusChangeError } from '@/lib/api/validationErrors';
 import { ORDER_STATUS_LABELS } from '@/lib/constants/orderStatuses';
@@ -97,8 +98,8 @@ export function UpdateStatusDialog({
               Current: <span className="font-medium text-[var(--text-primary)]">{ORDER_STATUS_LABELS[currentStatus]}</span>
             </p>
             <Select value={selectedStatus} onValueChange={(v) => setValue('status', v ?? '', { shouldValidate: true })}>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select new status" />
+              <SelectTrigger aria-label="New status" className="w-full">
+                <SelectValue>{selectLabel(ORDER_STATUS_LABELS, { placeholder: 'Select new status' })}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {nextStatuses.length === 0 ? (

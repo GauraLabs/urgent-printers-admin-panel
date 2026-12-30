@@ -21,6 +21,9 @@ const SEGMENT_LABELS: Record<string, string> = {
   general: 'General', operations: 'Operations', notifications: 'Notifications', system: 'System Health',
 };
 
+// Parents in the URL that have no page of their own.
+const NO_PAGE = new Set(['/content', '/reports', '/settings', '/printing-queue/dispatch']);
+
 function useBreadcrumbs() {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
@@ -53,8 +56,10 @@ export function AdminHeader() {
             {i > 0 && <ChevronRight className="h-3 w-3 text-muted-foreground/50 flex-shrink-0" />}
             {crumb.isLast ? (
               <span className="text-[13px] font-semibold text-foreground truncate">{crumb.label}</span>
+            ) : NO_PAGE.has(crumb.href) ? (
+              <span className="text-[13px] text-muted-foreground truncate">{crumb.label}</span>
             ) : (
-              <Link href={crumb.href} className="text-[13px] text-muted-foreground hover:text-foreground truncate transition-colors">
+              <Link href={crumb.href} className="text-[13px] text-muted-foreground hover:text-foreground truncate transition-colors pointer-coarse:py-2.5">
                 {crumb.label}
               </Link>
             )}
