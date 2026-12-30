@@ -84,6 +84,7 @@ src/
 - `user` + `isAuthenticated` are persisted to localStorage via Zustand persist
 - `_hasHydrated` flag in authStore — **AuthGuard and AuthLayout both wait for this** before acting (prevents page-reload race condition where localStorage hasn't loaded yet)
 - 401 → refresh → retry is handled in `src/lib/api/client.ts` interceptor; auth endpoints are excluded from retry
+- Return after sign-in: `/login?redirect=<path+query>`, built and validated only by `src/lib/utils/redirect.ts` (`loginUrl`, `postLoginPath`, same-site paths only, else `/dashboard`). `AuthGuard` and the expired-session branch in `client.ts` use `loginUrl()`; the login page and `AuthLayout` both use `postLoginPath()`. Deliberate sign out goes to plain `/login` (`markSignedOut` in `authStore` keeps other tabs plain too)
 
 ## API conventions
 - Base URL: `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`)
